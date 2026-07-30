@@ -32,7 +32,7 @@ async function changeCustomCSS() {
         context.arc(100, 100, 100, (0 * Math.PI) / 180, (360 * Math.PI) / 180);
         context.clip();
         context.beginPath();
-        context.drawImage(imageBitmap, 0, 0, imageBitmap.height, imageBitmap.width, 0, 0, 200, 200);
+        context.drawImage(imageBitmap, 0, 0, imageBitmap.width, imageBitmap.height, 0, 0, 200, 200);
         const croppedImageDataUrl = element.toDataURL();
 
         localStorage.setItem("TUIC_IconImg", imageDataUrl);
