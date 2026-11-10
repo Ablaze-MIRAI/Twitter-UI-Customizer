@@ -18,6 +18,17 @@ const getClassAttributeName = (node: types.JSXAttribute): string | undefined => 
     return typeof node.name.name === "string" ? node.name.name : undefined;
 };
 
+const getMemberPropertyName = (node: types.Node): string | undefined => {
+    if (node.type !== "MemberExpression" && node.type !== "OptionalMemberExpression") return undefined;
+
+    if (node.computed === true) {
+        type Prop = typeof node.property & { value: string };
+        return typeof (node.property as Prop).value === "string" ? (node.property as Prop).value : undefined;
+    }
+    type Prop = typeof node.property & { name: string };
+    return typeof (node.property as Prop).name === "string" ? (node.property as Prop).name : undefined;
+};
+
 const createClassValueTransformer = (options: SolidClassPluginOptions) => {
     const classMap = options.classMap ?? {};
 
@@ -83,6 +94,16 @@ export function solidClassBabelPlugin(_api: unknown, options: SolidClassPluginOp
                 if (attributeName !== "class" && attributeName !== "className") return;
 
                 rewriteClassValue(path.node.value, (classValue) => transformClassValue(classValue, id));
+            },
+            // element.className = ...
+            AssignmentExpression(path) {
+                const id = (path.hub as BabelHub)?.file?.opts?.filename ?? "";
+                if (!filter(id)) return;
+
+                const propertyName = getMemberPropertyName(path.node.left);
+                if (propertyName !== "class" && propertyName !== "className") return;
+
+                rewriteClassValue(path.node.right, (classValue) => transformClassValue(classValue, id));
             },
         },
     };
