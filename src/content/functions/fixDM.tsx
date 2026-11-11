@@ -21,7 +21,7 @@ const IconElement = (): JSX.Element => {
                                     <a
                                         href={document.querySelector<HTMLAnchorElement>(`[data-testid="DM_Conversation_Avatar"]:not([data-testid="conversation"] *)`)?.href ?? ""}
                                         role="link"
-                                        class="twcss-flex h-full w-full duration-200 transition-bgcolor-shadow outline-none cursor-pointer"
+                                        class="twcss-flex h-full w-full duration-[0.2s] transition-bgcolor-shadow outline-none cursor-pointer"
                                         style={{ "background-color": "rgba(0, 0, 0, 0)" }}
                                         onClick={(e) => {
                                             e.preventDefault();

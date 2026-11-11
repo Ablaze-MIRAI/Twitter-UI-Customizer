@@ -264,10 +264,10 @@ export const TweetUnderButtonsHTML = (id: string, articleInfomation: ArticleInfo
                             "text-[15px] leading-[20px]",
                             "text-[17px] leading-[22px]",
                             "text-[18px] leading-[24px]",
-                        )} font-normal items-center flex justify-start duration-200 transition-property-color whitespace-nowrap TUIC_ButtonHover2`}
+                        )} font-normal items-center flex justify-start duration-[0.2s] transition-property-color whitespace-nowrap TUIC_ButtonHover2`}
                     >
                         <div class="twcss-flex inline-flex TUIC_ButtonHover">
-                            <div class="twcss-flex inline-flex bottom-[0px] left-[0px] absolute right-[0px] top-[0px] bg-transparent rounded-full m-[-8px] duration-200 transition-bgcolor-shadow outline-none"></div>
+                            <div class="twcss-flex inline-flex bottom-[0px] left-[0px] absolute right-[0px] top-[0px] bg-transparent rounded-full m-[-8px] duration-[0.2s] transition-bgcolor-shadow outline-none"></div>
                             <svg
                                 viewBox="0 0 24 24"
                                 aria-hidden="true"

@@ -13,7 +13,7 @@ const showLinkCardInfoElement = (link: string, domain: string, title: string, de
                 rel="noopener noreferrer nofollow"
                 target="_blank"
                 role="link"
-                class="twcss-flex flex-row grow justify-between duration-200 transition-bgcolor-shadow outline-none cursor-pointer"
+                class="twcss-flex flex-row grow justify-between duration-[0.2s] transition-bgcolor-shadow outline-none cursor-pointer"
             >
                 <div
                     class={`twcss-flex grow shrink gap-[2px] justify-center ${fontSizeClass(

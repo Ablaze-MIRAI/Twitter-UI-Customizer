@@ -37,7 +37,7 @@ export function createSidebarButton(options: CreateSidebarButtonOptions): () => 
             }}
         >
             <div
-                class={`twcss-flex items-center rounded-full flex-row justify-center max-w-full overflow-visible duration-200 transition-bgcolor-shadow ${
+                class={`twcss-flex items-center rounded-full flex-row justify-center max-w-full overflow-visible duration-[0.2s] transition-bgcolor-shadow ${
                     fontSizeClass("p-[11px]", "p-[11px]", "p-[12px]", "p-[13px]", "p-[14px]")
                 }`}
             >

@@ -126,7 +126,7 @@ export const dimBackgroundThemeButton = (bgThemeOption: HTMLElement) => () => {
             <div
                 role="radio"
                 tabindex="-1"
-                class="twcss-flex items-center rounded-full h-[40px] justify-center mx-[-11px] select-none w-[40px] duration-200 transition-bgcolor-shadow outline-none"
+                class="twcss-flex items-center rounded-full h-[40px] justify-center mx-[-11px] select-none w-[40px] duration-[0.2s] transition-bgcolor-shadow outline-none"
             >
                 <div
                     class={`twcss-flex items-center ${fontSizeClass(
