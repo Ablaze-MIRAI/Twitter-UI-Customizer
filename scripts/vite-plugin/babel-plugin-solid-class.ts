@@ -126,10 +126,10 @@ export const solidBabelOption: TransformOptions & { passPerPreset: boolean } = {
     presets: [[solidClassBabelPreset, {
         // 例: { "class-before": "class-after" }
         classMap: {
-            "twcss-text-explicit": "css-146c3p1",
-            "twcss-text-inherit": "css-1jxf684",
+            "twcss-text-explicit": "css-146c3p1 css-901oao",
+            "twcss-text-inherit": "css-1jxf684 css-901oao css-16my406",
             "twcss-cover-hidden": "css-9pa8cd",
-            "twcss-flex": "css-g5y9jx",
+            "twcss-flex": "css-g5y9jx css-175oi2r",
 
             "flex-1": "r-13awgt0",
             block: "r-1adg3ll",
