@@ -23,7 +23,7 @@ const _data = {
         return (
             <div
                 dir="ltr"
-                class={`css-901oao font-tw text-[15px] font-normal leading-[20px] min-w-[0px] wrap-break-word ${
+                class={`twcss-text-explicit font-tw text-[15px] font-normal leading-[20px] min-w-[0px] wrap-break-word ${
                     fontSizeClass("py-[14px]", "py-[15px]", "py-[16px]", "py-[18px]", "py-[19px]")
                 }`}
                 style={{ cursor: "pointer", "margin-right": "1em" }}
@@ -36,11 +36,11 @@ const _data = {
                 }}
             >
                 <span
-                    class={`css-901oao css-16my406 font-tw leading-[16px] min-w-[0px] wrap-break-word ${
+                    class={`twcss-text-inherit font-tw leading-[16px] min-w-[0px] wrap-break-word ${
                         fontSizeClass("text-[14px]", "text-[14px]", "text-[15px]", "text-[17px]", "text-[18px]")
                     } ${backgroundColorClass("text-tw-dark-text2", "text-tw-darkblue-text2", "text-tw-light-text2")}`}
                 >
-                    <span class="css-901oao css-16my406 font-tw min-w-[0px] wrap-break-word">
+                    <span class="twcss-text-inherit font-tw min-w-[0px] wrap-break-word">
                         {translate("bottomTweetButtons-setting-placeEngagementsLink-" + id + (isShort ? "-short" : ""))}
                     </span>
                 </span>

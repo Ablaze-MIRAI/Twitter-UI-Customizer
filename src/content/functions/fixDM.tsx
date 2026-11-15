@@ -15,9 +15,9 @@ const IconElement = (): JSX.Element => {
                 >
                     <div class="block w-full" style={{ "padding-bottom": "100%" }}></div>
                     <div class="bottom-[0px] h-full absolute left-[0px] top-[0px] w-full">
-                        <div class="css-175oi2r block h-full w-full absolute left-1/2 translate-negativehalf overflow-visible">
+                        <div class="twcss-flex block h-full w-full absolute left-1/2 translate-negativehalf overflow-visible">
                             <div class="bottom-[0px] h-full absolute left-[0px] top-[0px] w-full">
-                                <div class="css-175oi2r rounded-full overflow-hidden absolute left-[-2px] top-[-2px]" style={{ width: "calc(100% + 4px)", height: "calc(100% + 4px)" }}>
+                                <div class="twcss-flex rounded-full overflow-hidden absolute left-[-2px] top-[-2px]" style={{ width: "calc(100% + 4px)", height: "calc(100% + 4px)" }}>
                                     <a
                                         href={document.querySelector<HTMLAnchorElement>(`[data-testid="DM_Conversation_Avatar"]:not([data-testid="conversation"] *)`)?.href ?? ""}
                                         role="link"
@@ -33,7 +33,7 @@ const IconElement = (): JSX.Element => {
                                         }}
                                     >
                                         <div
-                                            class="css-175oi2r rounded-full overflow-hidden pointer-events-none! absolute left-1/2 translate-negativehalf"
+                                            class="twcss-flex rounded-full overflow-hidden pointer-events-none! absolute left-1/2 translate-negativehalf"
                                             style={{ "background-color": "rgb(21, 32, 43)", width: "calc(100% - 4px)", height: "calc(100% - 4px)" }}
                                         >
                                             <div class="twcss-flex block overflow-hidden">
