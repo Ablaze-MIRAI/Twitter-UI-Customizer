@@ -185,24 +185,20 @@ export function tweetSettings() {
                                 // Twitterのボタンと同化させるためにClassとかごにょごにょしてる
                                 if (processingButton) {
                                     processingButton.classList.remove(
-                                        //"r-1rq6c10", // mr-[11px]
-                                        //"r-1b7u577", // mr-[12px]
                                         // ブックマークに元から付いているClass
                                         "r-ogg1b9", //  mr-[7px]  x1
                                         "r-1wron08", // mr-[8px]  x2,x3
                                         "r-uzdrn4", //  mr-[9px]  x4
                                         "r-1l8l4mf", // mr-[10px] x5
+                                        // TUICで追加したClass
+                                        "mr-[7px]", "mr-[8px]", "mr-[9px]", "mr-[10px]",
                                     );
-                                    //"r-12zb1j4", "r-1kb76zh", "r-1kb76zh", "r-19einr3", "r-zso239"
-                                    processingButton.classList.add(fontSizeClass("mr-[7px]", "mr-[8px]", "mr-[8px]", "mr-[9px]", "mr-[10px]"));
                                     if (
                                         underTweetButtons["reply-button"].querySelector(`[data-testid="app-text-transition-container"]`)
                                         && processingButton.querySelector(`[data-testid="app-text-transition-container"]`) == null
                                     ) {
                                         if (visibleButtons.at(-1) !== i) {
                                             renderSolid(EmptyButtonHTML, processingButton.querySelector("svg").closest(`:is([role="button"],[role="link"]) > div`));
-                                        } else {
-                                            // 最後のボタンだけ特殊処理
                                             processingButton.classList.add(fontSizeClass("mr-[7px]", "mr-[8px]", "mr-[8px]", "mr-[9px]", "mr-[10px]"));
                                         }
                                     }
@@ -212,7 +208,6 @@ export function tweetSettings() {
                             }
                             // 最後のボタンだけ特殊処理
                             if (lastButton) {
-                                //lastButton.classList.add("mr-[11px]", "r-1rq6c10", "mr-[12px]", "r-1b7u577");
                                 buttonBarBase.style.minHeight = "";
                                 buttonBarBase.style.height = "";
                             } else {
