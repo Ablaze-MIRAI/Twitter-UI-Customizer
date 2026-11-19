@@ -284,21 +284,3 @@ export const TweetUnderButtonsHTML = (id: string, articleInfomation: ArticleInfo
         </div>
     );
 };
-
-// ツイート下ボタンの空白調整のためのElement
-export const EmptyButtonHTML = (): JSX.Element => {
-    return (
-        <div class="twcss-flex inline-flex overflow-hidden TUIC_UnderTweetButtonSpace">
-            <span data-testid="app-text-transition-container" style={{ "transition-property": "transform", "transition-duration": "0.3s", transform: "translate3d(0px, 0px, 0px)" }}>
-                <span class={`twcss-text-inherit text-align-inherit wrap-break-word font-tw ${fontSizeClass(
-                    "text-[12px] leading-[14px] min-w-[calc(1em+22px)] px-[4px]",
-                    "text-[12px] leading-[15px] min-w-[calc(1em+22px)] px-[4px]",
-                    "text-[13px] leading-[16px] min-w-[calc(1em+24px)] px-[4px]",
-                    "text-[14px] leading-[18px] min-w-[calc(1em+26px)] px-[4px]",
-                    "text-[16px] leading-[19px] min-w-[calc(1em+28px)] px-[5px]",
-                )}`}
-                ></span>
-            </span>
-        </div>
-    );
-};
