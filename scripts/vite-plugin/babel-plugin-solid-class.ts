@@ -332,3 +332,5 @@ export const solidBabelOption: TransformOptions & { passPerPreset: boolean } = {
         },
     }]],
 };
+
+export const classMap: Record<string, string> = solidBabelOption.presets[0][1].classMap;

@@ -1,4 +1,5 @@
 import { defineConfig, presetWind4 } from "unocss";
+import { classMap } from "./scripts/vite-plugin/babel-plugin-solid-class.ts";
 
 export default defineConfig({
     content: {
@@ -110,4 +111,5 @@ export default defineConfig({
             },
         },
     },
+    shortcuts: Object.entries(classMap).map((v) => [v[1], v[0], { layer: "twitter" }] as const),
 });
