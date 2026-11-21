@@ -10,40 +10,78 @@ import { fontSizeClass } from "@content/utils/fontSize";
 const _data = {
     engagementsBox: (ids: string[], article: Element, isShort: boolean): () => JSX.Element => {
         return () => (
-            <div
-                class={`TUICEngagementsBox twcss-flex items-center border-t-solid border-t-[1px] flex-row ${
-                    backgroundColorClass("border-t-tw-dark-border", "border-t-tw-darkblue-border", "border-t-tw-light-border")
-                }`}
-            >
-                <For each={ids}>{(id) => _data.links(id, article, isShort)}</For>
+            <div class="twcss-flex">
+                <div
+                    class={`TUICEngagementsBox twcss-flex ${
+                        backgroundColorClass("border-t-tw-dark-border", "border-t-tw-darkblue-border", "border-t-tw-light-border")
+                    } border-t-solid border-t-[1px] flex-1 flex-row flex-nowrap px-[4px] ${
+                        fontSizeClass("py-[14px]", "py-[15px]", "py-[16px]", "py-[18px]", "py-[19px]")
+                    }`}
+                >
+                    <For each={ids}>{(id) => _data.links(id, article, isShort)}</For>
+                </div>
             </div>
         );
     },
     links: (id: string, article: Element, isShort: boolean): JSX.Element => {
         return (
-            <div
-                dir="ltr"
-                class={`twcss-text-explicit font-tw text-[15px] font-normal leading-[20px] min-w-[0px] wrap-break-word ${
-                    fontSizeClass("py-[14px]", "py-[15px]", "py-[16px]", "py-[18px]", "py-[19px]")
-                }`}
-                style={{ cursor: "pointer", "margin-right": "1em" }}
-                onClick={async () => {
-                    article.querySelector<HTMLInputElement>(`[data-testid="caret"]`).click();
-                    await waitForElement(`[data-testid="tweetEngagements"]`);
-                    document.querySelector<HTMLButtonElement>(`[data-testid="tweetEngagements"]`).click();
-                    await waitForElement(`[role="tab"][href$="/${id}"]`);
-                    document.querySelector<HTMLAnchorElement>(`[role="tab"][href$="/${id}"]`).click();
-                }}
-            >
-                <span
-                    class={`twcss-text-inherit font-tw leading-[16px] min-w-[0px] wrap-break-word ${
-                        fontSizeClass("text-[14px]", "text-[14px]", "text-[15px]", "text-[17px]", "text-[18px]")
-                    } ${backgroundColorClass("text-tw-dark-text2", "text-tw-darkblue-text2", "text-tw-light-text2")}`}
-                >
-                    <span class="twcss-text-inherit font-tw min-w-[0px] wrap-break-word">
-                        {translate("bottomTweetButtons-setting-placeEngagementsLink-" + id + (isShort ? "-short" : ""))}
-                    </span>
-                </span>
+            <div class="twcss-flex mr-[20px]">
+                <div class="twcss-flex">
+                    <a
+                        href={id === "quotes" ? "/retweets/with_comments" : `/${id}`}
+                        dir="auto"
+                        role="link"
+                        class={`twcss-text-explicit cursor-pointer font-tw2  ${
+                            fontSizeClass("text-[14px]", "text-[14px]", "text-[15px]", "text-[17px]", "text-[18px]")
+                        } font-normal ${
+                            fontSizeClass("leading-[18px]", "leading-[19px]", "leading-[20px]", "leading-[22px]", "leading-[24px]")
+                        } min-w-[0px] wrap-break-word ${
+                            backgroundColorClass("text-tw-dark-text", "text-tw-darkblue-text", "text-tw-light-text")
+                        }`}
+                        onClick={async (e) => {
+                            e.preventDefault();
+                            article.querySelector<HTMLInputElement>(`[data-testid="caret"]`).click();
+                            await waitForElement(`[data-testid="tweetEngagements"]`);
+                            document.querySelector<HTMLButtonElement>(`[data-testid="tweetEngagements"]`).click();
+                            await waitForElement(`[role="tab"][href$="/${id}"]`);
+                            document.querySelector<HTMLAnchorElement>(`[role="tab"][href$="/${id}"]`).click();
+                        }}
+                    >
+                        <div class="twcss-flex inline-flex overflow-hidden">
+                            <span
+                                data-testid="app-text-transition-container"
+                                style={{
+                                    "transition-property": "transform",
+                                    "transition-duration": "0.3s",
+                                    transform: "translate3d(0, 0, 0)",
+                                }}
+                            >
+                                <span
+                                    class={`twcss-text-inherit font-inherit ${
+                                        fontSizeClass("text-[13px]", "text-[13px]", "text-[14px]", "text-[15px]", "text-[17px]")
+                                    } font-bold ${
+                                        fontSizeClass("leading-[14px]", "leading-[15px]", "leading-[16px]", "leading-[18px]", "leading-[19px]")
+                                    } min-w-[0px] wrap-break-word`}
+                                >
+                                    <span class="twcss-text-inherit font-inherit min-w-[0px] wrap-break-word">
+                                        {}
+                                    </span>
+                                </span>
+                            </span>
+                        </div>
+                        <span
+                            class={`twcss-text-inherit ${
+                                backgroundColorClass("text-tw-dark-text2", "text-tw-darkblue-text2", "text-tw-light-text2")
+                            } font-inherit ${
+                                fontSizeClass("text-[14px]", "text-[14px]", "text-[15px]", "text-[17px]", "text-[18px]")
+                            } leading-[16px] min-w-[0px] wrap-break-word`}
+                        >
+                            <span class="twcss-text-inherit font-inherit min-w-[0px] wrap-break-word">
+                                {translate("bottomTweetButtons-setting-placeEngagementsLink-" + id + (isShort ? "-short" : ""))}
+                            </span>
+                        </span>
+                    </a>
+                </div>
             </div>
         );
     },
