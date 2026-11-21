@@ -154,6 +154,7 @@ export const solidBabelOption: TransformOptions & { passPerPreset: boolean } = {
             "py-[16px]": "r-w7s2jr",
 
             "ml-[12px]": "r-1cwvpvk",
+            "mr-[10px]": "r-1l8l4mf",
             "mr-[8px]": "r-1wron08",
             "pr-[12px]": "r-faml9v",
 
@@ -329,6 +330,8 @@ export const solidBabelOption: TransformOptions & { passPerPreset: boolean } = {
             "mb-[32px]": "r-zd98yo",
             "mb-[35px]": "r-1v456y7",
             "mb-[38px]": "r-sr82au",
+            "mr-[7px]": "r-ogg1b9",
+            "mr-[9px]": "r-uzdrn4",
         },
     }]],
 };

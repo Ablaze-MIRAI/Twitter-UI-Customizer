@@ -198,7 +198,10 @@ export function tweetSettings() {
                                         && processingButton.querySelector(`[data-testid="app-text-transition-container"]`) == null
                                     ) {
                                         if (visibleButtons.at(-1) !== i) {
-                                            processingButton.classList.add(fontSizeClass("mr-[7px]", "mr-[8px]", "mr-[8px]", "mr-[9px]", "mr-[10px]"));
+                                            processingButton.classList.add(
+                                                fontSizeClass("mr-[7px]", "mr-[8px]", "mr-[8px]", "mr-[9px]", "mr-[10px]"),
+                                                fontSizeClass("r-ogg1b9", "r-1wron08", "r-1wron08", "r-uzdrn4", "r-1l8l4mf"),
+                                            );
                                         }
                                     }
                                     lastButton = processingButton;
