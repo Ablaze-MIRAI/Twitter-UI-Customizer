@@ -235,18 +235,14 @@ export const tweetButtonData: Record<string, {
 export const TweetUnderButtonsHTML = (id: string, articleInfomation: ArticleInfomation): (() => JSX.Element) => {
     const enable = tweetButtonData[id].enable(articleInfomation);
     return (): JSX.Element => (
-        <div
-            class="twcss-flex TUICButtonUnderTweet TUICOriginalContent"
-            style={{
-                "justify-content": "inherit", display: "inline-grid", transform: "rotate(0deg) scale(1) translate3d(0px, 0px, 0px)",
-            }}
-        >
+        <div class="twcss-flex TUICButtonUnderTweet TUICOriginalContent">
             <div class="twcss-flex flex-row justify-start">
-                <div
+                <button
                     data-TUICButton={id}
                     role="button"
                     tabindex={enable ? "0" : "-1"}
                     class={`twcss-flex justify-center min-h-[20px] overflow-visible select-none ${enable ? "cursor-pointer" : "opacity-[0.5]"} outline-none`}
+                    type="button"
                     onKeyDown={(e: KeyboardEvent) => {
                         if (enable && e.key === "Enter") {
                             tweetButtonData[id].clickEvent(articleInfomation);
@@ -264,7 +260,9 @@ export const TweetUnderButtonsHTML = (id: string, articleInfomation: ArticleInfo
                             "text-[15px] leading-[20px]",
                             "text-[17px] leading-[22px]",
                             "text-[18px] leading-[24px]",
-                        )} font-normal items-center flex justify-start duration-[0.2s] transition-property-color whitespace-nowrap TUIC_ButtonHover2`}
+                        )} font-normal items-center flex justify-start duration-[0.2s] transition-property-color whitespace-nowrap ${
+                            backgroundColorClass("text-tw-dark-text2", "text-tw-darkblue-text2", "text-tw-light-text2")
+                        } TUIC_ButtonHover2`}
                     >
                         <div class="twcss-flex inline-flex TUIC_ButtonHover">
                             <div class="twcss-flex inline-flex bottom-[0px] left-[0px] absolute right-[0px] top-[0px] bg-transparent rounded-full m-[-8px] duration-[0.2s] transition-bgcolor-shadow outline-none"></div>
@@ -273,13 +271,13 @@ export const TweetUnderButtonsHTML = (id: string, articleInfomation: ArticleInfo
                                 aria-hidden="true"
                                 class={`inline-block fill-current max-w-full relative select-none align-text-bottom ${
                                     articleInfomation.option.isBigArticle ? "h-[1.5em] w-[1.5em]" : "h-[1.25em] w-[1.25em]"
-                                }${tweetButtonData[id].redButton ? " text-tw-red" : ""} ${backgroundColorClass("text-tw-dark-text2", "text-tw-darkblue-text2", "text-tw-light-text2")}`}
+                                }${tweetButtonData[id].redButton ? " text-tw-red" : ""}`}
                             >
                                 {tweetButtonData[id].svg()}
                             </svg>
                         </div>
                     </div>
-                </div>
+                </button>
             </div>
         </div>
     );

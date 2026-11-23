@@ -16,7 +16,13 @@ const toastMessage = (message: string): (() => JSX.Element) => {
                                     fontSizeClass("p-[11px]", "p-[11px]", "p-[12px]", "p-[13px]", "p-[14px]")
                                 } pointer-events-auto! top-[calc(env(safe-area-inset-bottom)-53)] self-center rounded-[4px] ${
                                     fontSizeClass("mb-[29px]", "mb-[30px]", "mb-[32px]", "mb-[35px]", "mb-[38px]")
-                                } transition-property-opacity duration-170 ease-linear opacity-[1]`}
+                                }`}
+                                style={{
+                                    "transition-property": "opacity",
+                                    "transition-duration": "170ms",
+                                    "transition-timing-function": "cubic-bezier(0, 0, 1, 1)",
+                                    opacity: "1",
+                                }}
                             >
                                 <div
                                     dir="ltr"
@@ -28,7 +34,8 @@ const toastMessage = (message: string): (() => JSX.Element) => {
                                         "text-[18px] leading-[24px]",
                                     )} font-normal shrink ${fontSizeClass(
                                         "px-[11px]", "px-[11px]", "px-[12px]", "px-[13px]", "px-[14px]",
-                                    )} text-white`}
+                                    )}`}
+                                    style={{ color: "rgb(255, 255, 255)" }}
                                 >
                                     <span class="twcss-text-inherit min-w-[0px] text-align-inherit wrap-break-word font-tw">
                                         { message }

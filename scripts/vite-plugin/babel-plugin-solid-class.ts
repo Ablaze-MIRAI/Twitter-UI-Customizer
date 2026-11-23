@@ -150,11 +150,13 @@ export const solidBabelOption: TransformOptions & { passPerPreset: boolean } = {
             "px-[12px]": "r-3o4zer",
             "py-[4px]": "r-cnw61z",
             "mx-auto": "r-f8sm7e",
+            "px-[4px]": "r-n7gxbd",
             "px-[20px]": "r-u9wvl5",
             "py-[16px]": "r-w7s2jr",
 
             "ml-[12px]": "r-1cwvpvk",
             "mr-[10px]": "r-1l8l4mf",
+            "mr-[20px]": "r-1rtiivn",
             "mr-[8px]": "r-1wron08",
             "pr-[12px]": "r-faml9v",
 
@@ -179,6 +181,7 @@ export const solidBabelOption: TransformOptions & { passPerPreset: boolean } = {
             "left-[0px]": "r-1d2f490",
             "border-t-tw-light-border": "r-1dgieki",
             "border-t-solid": "r-1efd50x",
+            "text-[11px]": "r-1gkfh8e",
             "justify-start": "r-1h0z5md",
             "items-start": "r-1habvwh",
             "h-[18px]": "r-1hjwoze",
@@ -194,6 +197,7 @@ export const solidBabelOption: TransformOptions & { passPerPreset: boolean } = {
             "font-tw": "r-1tl8opc",
             "text-align-inherit": "r-1ttztb7",
             "text-ellipsis": "r-1udbk01",
+            "top-1/2": "r-1v2oles",
             //"font-extrabold": "r-1vr29t4",
             shrink: "r-1wbh5a2",
             "justify-between": "r-1wtj0ep",
@@ -204,6 +208,7 @@ export const solidBabelOption: TransformOptions & { passPerPreset: boolean } = {
             "whitespace-nowrap": "r-3s2u2q",
             "z-0": "r-417010",
             "bg-cover": "r-4gszlv",
+            "leading-[12px]": "r-56xrmm",
             "border-t-[1px]": "r-5kkj8d",
             "pointer-events-none!": "r-633pao",
             "transition-bgcolor-shadow": "r-6416eg",
@@ -234,6 +239,7 @@ export const solidBabelOption: TransformOptions & { passPerPreset: boolean } = {
             "duration-[0.2s]": "r-o7ynqc",
             "items-end": "r-obd0qt",
             "opacity-[0]": "r-orgf3d",
+            "font-inherit": "r-poiln3",
             "wrap-break-word": "r-qvutc0",
             "leading-[20px]": "r-rjixqe",
             "bg-no-repeat": "r-u6sd8q",
@@ -332,8 +338,15 @@ export const solidBabelOption: TransformOptions & { passPerPreset: boolean } = {
             "mb-[38px]": "r-sr82au",
             "mr-[7px]": "r-ogg1b9",
             "mr-[9px]": "r-uzdrn4",
+            "flex-nowrap": "r-tzz3ar",
+            "text-[10px]": "r-10x49cs",
+            "leading-[11px]": "r-1p6fy00",
+            "leading-[13px]": "r-1akm30i",
         },
     }]],
 };
 
 export const classMap: Record<string, string> = solidBabelOption.presets[0][1].classMap;
+export const convert = (str: string) => str.split(" ").filter((a) => a !== "").map((c) =>
+    Object.entries(classMap).find((value) => value[1].includes(c))?.[0] ?? c,
+).join(" ");

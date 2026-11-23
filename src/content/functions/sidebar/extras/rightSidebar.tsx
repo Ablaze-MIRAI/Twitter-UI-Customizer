@@ -11,22 +11,22 @@ import { DivBoxComponent } from "@shared/tlui/components/DivBox";
 const elem = (): JSX.Element => {
     return (
         <div
-            class={`twcss-flex cursor-pointer self-center my-[2px] ${fontSizeClass(
+            class={`twcss-flex self-center my-[2px] ${fontSizeClass(
                 "pr-[11px]", "pr-[11px]", "pr-[12px]", "pr-[13px]", "pr-[14px]",
-            )} TUICOriginalContent`}
+            )} items-center flex-row TUICOriginalContent`}
         >
             <a
                 href="https://twitter.com/i/display"
                 id="TUICDisplayRightSidebar"
                 dir="ltr"
                 role="link"
-                class={`twcss-text-explicit min-w-[0px] text-align-inherit wrap-break-word font-tw2 ${fontSizeClass(
-                    "text-[12px] leading-[14px]",
-                    "text-[12px] leading-[15px]",
-                    "text-[13px] leading-[16px]",
-                    "text-[14px] leading-[18px]",
-                    "text-[16px] leading-[19px]",
-                )} font-normal`}
+                class={`twcss-text-explicit min-w-[0px] text-align-inherit wrap-break-word font-tw ${fontSizeClass(
+                    "text-[10px] leading-[11px]",
+                    "text-[10px] leading-[11px]",
+                    "text-[11px] leading-[12px]",
+                    "text-[12px] leading-[13px]",
+                    "text-[13px] leading-[14px]",
+                )} font-normal cursor-pointer`}
                 style={{
                     color: `rgb(${backgroundColorClass<string>("113, 118, 123", "139, 152, 165", "83, 100, 113")})`,
                 }}
@@ -60,7 +60,7 @@ const elem = (): JSX.Element => {
                     }, 150);*/
                 }}
             >
-                <span class="twcss-text-inherit min-w-[0px] text-align-inherit wrap-break-word font-inherit">
+                <span class="twcss-text-inherit min-w-[0px] text-align-inherit wrap-break-word font-tw">
                     {translate("common-displaySetting")}
                 </span>
             </a>

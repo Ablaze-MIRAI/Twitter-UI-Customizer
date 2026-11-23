@@ -17,12 +17,12 @@ export function followersListButton(id: string, baseElement: HTMLElement): () =>
             }}
             onClick={() => data[id].clickEvent(baseElement)}
         >
-            <div
+            <button
                 role="button"
-                tabindex="0"
                 class={`twcss-flex justify-center ${
                     fontSizeClass("min-h-[18px]", "min-h-[19px]", "min-h-[20px]", "min-h-[22px]", "min-h-[24px]")
                 } overflow-visible select-none cursor-pointer outline-none`}
+                type="button"
             >
                 <div
                     dir="ltr"
@@ -49,7 +49,7 @@ export function followersListButton(id: string, baseElement: HTMLElement): () =>
                         </svg>
                     </div>
                 </div>
-            </div>
+            </button>
         </div>
     );
 }

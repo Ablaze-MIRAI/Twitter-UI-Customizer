@@ -85,7 +85,7 @@ const IconElement = (): JSX.Element => {
                                         >
                                             <div class={`twcss-flex ${
                                                 backgroundColorClass("inset-shadow-dark-tw", "inset-shadow-dark-tw", "inset-shadow-light-tw")
-                                            } h-full w-full duration-200 transition-bgcolor-shadow outline-none`}
+                                            } h-full w-full duration-[0.2s] transition-bgcolor-shadow outline-none`}
                                             ></div>
                                         </div>
                                     </a>

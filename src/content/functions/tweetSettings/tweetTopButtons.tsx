@@ -39,13 +39,14 @@ const _data = {
          */
         _base: function (type: string, svg: () => JSX.Element, eventFunc: () => void | undefined, disable = false, redButton = false, svgHeight = 24, svgWidth = 24) {
             return () => (
-                <div
+                <button
                     role="button"
                     tabindex={disable ? -1 : 0}
                     class={`twcss-flex justify-center min-h-[20px] overflow-visible select-none ${
                         disable ? "opacity-[0.5]" : "cursor-pointer"
                     } outline-none TUICTweetTopButton TUICOriginalContent`}
                     data-tuic-tweet-top-button={type}
+                    type="button"
                     onKeyDown={
                         eventFunc !== undefined
                             ? (e: KeyboardEvent) => {
@@ -81,7 +82,7 @@ const _data = {
                             </svg>
                         </div>
                     </div>
-                </div>
+                </button>
             );
         },
         block: function (moremenu: HTMLButtonElement, info: ArticleInfomation) {
