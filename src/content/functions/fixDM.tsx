@@ -8,9 +8,9 @@ const IconElement = (): JSX.Element => {
             class="self-end mb-0.5 TUICOriginalContent TUICDMIconBox"
             style={{ "grid-area": "avatar" }}
         >
-            <div id="base-ui-_r_3h_">
+            <div id="base-ui-_xchat-embed-r_ah_">
                 <a
-                    class="min-size flex overflow-hidden rounded-full bg-gray-300 min-h-8 min-w-8 size-8 transition duration-200 hover:brightness-90"
+                    class="x-link disabled:cursor-not-allowed disabled:opacity-70 max-w-full flex transition duration-200 hover:brightness-90 rounded-full"
                     href={document.querySelector<HTMLAnchorElement>(
                         `[data-testid="dm-conversation-header"] a[href]:has([data-testid="dm-conversation-username"])`,
                     ).href}
@@ -21,16 +21,18 @@ const IconElement = (): JSX.Element => {
                         ).click();
                     }}
                 >
-                    <img
-                        draggable="false"
-                        alt="user avatar"
-                        class="size-full brightness-100 [dynamic-range-limit:standard]"
-                        decoding="async"
-                        loading="lazy"
-                        src={document.querySelector<HTMLImageElement>(
-                            `[data-testid="dm-conversation-header"] a[href]:has([data-testid="dm-conversation-username"]) img`,
-                        ).src}
-                    />
+                    <div class="x-avatar rounded-full size-8 bg-gray-300">
+                        <img
+                            draggable="false"
+                            alt="Avatar"
+                            class="size-full object-cover brightness-100 [dynamic-range-limit:standard]"
+                            decoding="async"
+                            loading="lazy"
+                            src={document.querySelector<HTMLImageElement>(
+                                `[data-testid="dm-conversation-header"] a[href]:has([data-testid="dm-conversation-username"]) img`,
+                            ).src}
+                        />
+                    </div>
                 </a>
             </div>
         </div>
