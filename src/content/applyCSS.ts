@@ -44,6 +44,10 @@ export function injectSystemStyle() {
         link.id = id;
         link.rel = "stylesheet";
         link.href = url;
+        if (styleUrls[i] === unoStyleUrl) {
+            document.head.insertBefore(link, document.querySelector('[rel="shortcut icon"],[rel="icon"]'));
+            continue;
+        }
         document.head.appendChild(link);
     }
 }
