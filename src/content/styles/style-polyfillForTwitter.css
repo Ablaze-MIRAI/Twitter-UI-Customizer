@@ -9,7 +9,7 @@ header nav > a > div {
 */
 
 /* Twitterから削除されたダークブルー背景テーマ用のCSS */
-.r-1kfrmmb {
+.r-1kfrmmb { /* border-t-tw-darkblue-border */
     border-color: #38444d;
 }
 :root[data-theme="dim"] {

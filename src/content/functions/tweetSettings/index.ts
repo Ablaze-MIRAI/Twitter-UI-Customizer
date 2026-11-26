@@ -119,10 +119,10 @@ export function tweetSettings() {
                             elements: { buttonBarBase: buttonBarBase, articleBase: articleBase, statusButton: statusButton },
                             option: {
                                 isLockedAccount: !!articleBase.querySelector(`[data-testid="icon-lock"]`),
-                                cannotRT: !!underTweetButtons["retweet-button"].querySelector(`.r-icoktb,.r-12c3ph5`),
-                                cannotShare: !!underTweetButtons["retweet-button"].querySelector(`.r-icoktb,.r-12c3ph5`),
-                                isMe: userNameElem == null ? false : articleBase.querySelector(`[data-testid="User-Name"] > .r-1awozwy+div span`).textContent == "@" + userNameElem.getAttribute("data-testid").replace(`UserAvatar-Container-`, ""),
-                                isBigArticle: !!articleBase.querySelector(`.r-1srniue`),
+                                cannotRT: !!underTweetButtons["retweet-button"].querySelector(`.r-icoktb,.r-12c3ph5`), // opacity-[0.5],opacity-[0.4]
+                                cannotShare: !!underTweetButtons["share-button"].querySelector(`.r-icoktb,.r-12c3ph5`),
+                                isMe: userNameElem == null ? false : articleBase.querySelector(`[data-testid="User-Name"] > .r-1awozwy+div span`).textContent == "@" + userNameElem.getAttribute("data-testid").replace(`UserAvatar-Container-`, ""), // items-center
+                                isBigArticle: !!articleBase.querySelector(`.r-1srniue`), // w-[1.5em]
                             },
                         };
 

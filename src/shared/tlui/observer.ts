@@ -9,6 +9,7 @@ export function startTluiObserver() {
         document.documentElement.style.setProperty("--tlui-dialog-text", backgroundColorClass<string>(
             "rgb(231, 233, 234)", "rgb(247, 249, 249)", "rgb(15, 20, 25)",
             //"r-1nao33i", "r-vlxjld", "r-18jsvk2"
+            //tw-dark-text, tw-darkblue-text, tw-light-text
         ));
     }
 
