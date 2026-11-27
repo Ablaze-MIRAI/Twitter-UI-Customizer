@@ -33,7 +33,11 @@ const elem = (): JSX.Element => {
                 onClick={(e) => {
                     e.preventDefault();
                     setTimeout(async () => {
-                        await waitForElement("#layers");
+                        if (document.querySelector("[data-app-frame]")) {
+                            await waitForElement('[data-slot="xds-dock"]');
+                        } else {
+                            await waitForElement("#layers");
+                        };
                         const dialog = new Dialog(translate("common-displaySetting"));
                         dialog.contentWidth = "50vw";
                         //dialog.fitContentWidth = true;
@@ -70,6 +74,10 @@ const elem = (): JSX.Element => {
 
 export function placeDisplayButton() {
     if (!document.querySelector("#TUICDisplayRightSidebar")) {
+        if (document.querySelector("[data-app-frame]")) {
+            const moreMenuButton = document.querySelector('aside nav > [type="button"]');
+            if (moreMenuButton) renderSolid(elem, moreMenuButton.parentElement);
+        }
         const moreMenuButton = document.querySelector(`[data-testid="sidebarColumn"] nav > [role="button"]`);
         if (moreMenuButton) {
             renderSolid(elem, moreMenuButton.parentElement);

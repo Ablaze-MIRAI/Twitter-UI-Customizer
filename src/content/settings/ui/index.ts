@@ -53,6 +53,12 @@ function placeSettingPage() {
     }
     switch (window.location.pathname) {
         case "/settings/display": {
+            if (document.querySelector("[data-app-frame]")) {
+                waitForElement(`[data-settings-screen] input[type="radio"][value="blue500"]`).then((elems) => {
+                    placeSettingComponent(elems[0].closest<HTMLElement>("section[data-settings-screen] > div > div"));
+                });
+                break;
+            }
             waitForElement(`main div[role="slider"]`).then((elems) => {
                 const _large = elems[0].closest<HTMLElement>(`section[aria-labelledby="detail-header"] > div.r-qocrb3`); // 無のクラス
                 const _small = elems[0].closest<HTMLElement>(`main > div > div > div > div`);
