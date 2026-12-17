@@ -45,6 +45,8 @@ export const TUICI18ns = {
     "sidebarButtons-spaces": "b55d8a78",
     "sidebarButtons-grok": "h5860a68",
     "sidebarButtons-chat": "h5e38204",
+    "sidebarButtons-calls": "f7d4d2e0",
+    "sidebarButtons-articles": "i31dcd22",
     "sidebarButton-moreMenuItems-monetization": "d299431c",
     "sidebarButton-moreMenuItems-creatorStudio": "bb07870e",
     "sidebarButton-moreMenuItems-professionalTool": "ec1ed0cc",
