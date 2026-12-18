@@ -359,6 +359,8 @@ export const DEFAULT_SETTINGS = {
             { id: "jobs", i18n: "sidebarButton-moreMenuItems-jobs" },
             { id: "grok", i18n: "sidebarButtons-grok" },
             { id: "creatorStudio", i18n: "sidebarButton-moreMenuItems-creatorStudio" },
+            { id: "calls", i18n: "sidebarButtons-calls" },
+            { id: "articles", i18n: "sidebarButtons-articles" },
         ],
     },
     "sidebarSetting.buttonConfig": {
@@ -413,6 +415,7 @@ export const DEFAULT_SETTINGS = {
             { id: "settings", i18n: "sidebarButton-moreMenuItems-settings", default: false },
             //{ id: "separator", i18n: "sidebarButton-moreMenuItems-separator", default: false },
             { id: "followerRequests", i18n: "sidebarButton-moreMenuItems-followerRequests", default: false },
+            { id: "articles", i18n: "sidebarButtons-articles", default: false },
         ],
     },
 

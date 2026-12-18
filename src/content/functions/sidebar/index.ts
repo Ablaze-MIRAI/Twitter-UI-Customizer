@@ -30,6 +30,8 @@ export const SidebarButtonSelectors = {
     grok: '[href="/i/grok"]',
     //chat: `#TUICSidebar_chat, [href="/i/chat"]`,
     creatorStudio: '[href="/i/jf/creators/studio"]',
+    calls: '[href="/i/calls"],[data-testid="AppTabBar_Calls_Link"]',
+    articles: '[href="/compose/articles"]',
 };
 
 export function sidebarButtons() {

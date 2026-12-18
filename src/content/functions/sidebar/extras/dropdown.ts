@@ -27,6 +27,7 @@ const _data: {
         followerRequests: `[href="/follower_requests"]`,
         verifiedOrgsSignup: `[href="/i/verified-orgs-signup"]`,
         chat: `[href="/i/chat"]`,
+        articles: '[href="/compose/articles"]',
     },
     type: {
         bookmarks: "menuitem",
