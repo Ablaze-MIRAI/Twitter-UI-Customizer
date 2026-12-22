@@ -1,7 +1,7 @@
 <template>
     <div class="TUIC_setting_icon_uploader">
         <input type="file" accept="image/*" class="TUIC_setting_text" @change="changeCustomCSS()" ref="uploadInputRef" />
-        <img :src="iconUrlRef" class="TUIC_setting_icon_uploader_uploaded" />
+        <img v-if="iconUrlRef" :src="iconUrlRef" class="TUIC_setting_icon_uploader_uploaded" />
     </div>
 </template>
 
