@@ -1,6 +1,6 @@
 <template>
     <div class="TUIC_setting_icon_uploader">
-        <input type="file" accept="image/*" class="TUIC_setting_text" @change="changeCustomCSS()" ref="uploadInputRef" />
+        <input type="file" accept="image/*" class="TUIC_setting_text" @change="changeIconImage()" ref="uploadInputRef" />
         <img v-if="iconUrlRef" :src="iconUrlRef" class="TUIC_setting_icon_uploader_uploaded" />
     </div>
 </template>
@@ -12,7 +12,7 @@ import { ref, useTemplateRef } from "vue";
 const uploadInputRef = useTemplateRef("uploadInputRef");
 const iconUrlRef = ref(localStorage.getItem("TUIC_IconImg"));
 
-async function changeCustomCSS() {
+async function changeIconImage() {
     if (uploadInputRef.value.files.length >= 1) {
         // NOTE: 画像を Blob, Data URL, ImageBitmap として取得
         const imageBlob = uploadInputRef.value.files[0];
@@ -74,15 +74,15 @@ async function changeCustomCSS() {
 }
 
 .TUIC_setting_icon_uploader_uploaded {
-    background-size: cover;
     :root[data-tuic-settings*="|twitterIcon.options.roundIcon|"] & {
         border-radius: 9999px !important;
     }
 
     &:not([data-testid="interstitialGraphic"] > svg) {
         display: block;
-        width: 36px;
-        height: 36px;
+        width: 36px !important;
+        height: 36px !important;
+        object-fit: cover;
         border: 1px solid;
         border-color: var(--TUIC-detail-border) !important;
     }
