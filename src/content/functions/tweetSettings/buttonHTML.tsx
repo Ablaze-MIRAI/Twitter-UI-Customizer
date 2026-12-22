@@ -6,6 +6,7 @@ import { ButtonUnderTweetSelectors, TweetUnderButtonsData } from "./_data";
 import { backgroundColorClass } from "@content/utils/color";
 import { fontSizeClass } from "@content/utils/fontSize";
 import { placeToastMessage } from "@content/utils/toastMessage";
+import type { ArticleInformation } from "./types";
 
 export const willClickRT = { data: false };
 
@@ -14,7 +15,7 @@ export const tweetButtonData: Record<string, {
     svg: () => JSX.Element;
     clickEvent: (data: ArticleInformation) => void;
     redButton?: boolean;
-    enable: (articleInfomation: ArticleInformation) => boolean;
+    enable: (articleInformation: ArticleInformation) => boolean;
 }> = {
     "url-copy": {
         svg: (): JSX.Element => {
@@ -40,7 +41,7 @@ export const tweetButtonData: Record<string, {
             navigator.clipboard.writeText(tweetUrl);
             placeToastMessage(translate("bottomTweetButtons-urlCopy-layer"));
         },
-        enable: (articleInfomation: ArticleInformation): boolean => {
+        enable: (articleInformation: ArticleInformation): boolean => {
             return true;
         },
     },
@@ -73,8 +74,8 @@ export const tweetButtonData: Record<string, {
                 });
             }
         },
-        enable: (articleInfomation: ArticleInformation): boolean => {
-            return !articleInfomation.option.isMe;
+        enable: (articleInformation: ArticleInformation): boolean => {
+            return !articleInformation.option.isMe;
         },
     },
     userMute: {
@@ -99,8 +100,8 @@ export const tweetButtonData: Record<string, {
                 .closest<HTMLElement>(`[role="menuitem"]`)
                 .click();
         },
-        enable: (articleInfomation: ArticleInformation): boolean => {
-            return !articleInfomation.option.isMe;
+        enable: (articleInformation: ArticleInformation): boolean => {
+            return !articleInformation.option.isMe;
         },
     },
     quoteTweet: {
@@ -114,8 +115,8 @@ export const tweetButtonData: Record<string, {
             data.elements.buttonBarBase.querySelector<HTMLButtonElement>(ButtonUnderTweetSelectors["retweet-button"]).click();
             (await waitForElement<HTMLButtonElement>(`[role="menuitem"]:is([data-testid="unretweetConfirm"],[data-testid="retweetConfirm"])+[role="menuitem"]`))[0].click();
         },
-        enable: (articleInfomation: ArticleInformation): boolean => {
-            return !articleInfomation.option.cannotRT;
+        enable: (articleInformation: ArticleInformation): boolean => {
+            return !articleInformation.option.cannotRT;
         },
     },
     likeAndRT: {
@@ -138,8 +139,8 @@ export const tweetButtonData: Record<string, {
                 (await waitForElement<HTMLButtonElement>(`[role="menuitem"][data-testid="retweetConfirm"]`))[0].click();
             }
         },
-        enable: (articleInfomation: ArticleInformation): boolean => {
-            return !articleInfomation.option.cannotRT;
+        enable: (articleInformation: ArticleInformation): boolean => {
+            return !articleInformation.option.cannotRT;
         },
     },
     deleteButton: {
@@ -175,8 +176,8 @@ export const tweetButtonData: Record<string, {
                 });
             }
         },
-        enable: (articleInfomation: ArticleInformation): boolean => {
-            return articleInfomation.option.isMe;
+        enable: (articleInformation: ArticleInformation): boolean => {
+            return articleInformation.option.isMe;
         },
         redButton: true,
     },
@@ -201,8 +202,8 @@ export const tweetButtonData: Record<string, {
                 .closest<HTMLElement>(`[role="menuitem"]`)
                 .click();
         },
-        enable: (articleInfomation: ArticleInformation): boolean => {
-            return !(articleInfomation.option.cannotRT || articleInfomation.option.cannotShare || articleInfomation.option.isLockedAccount);
+        enable: (articleInformation: ArticleInformation): boolean => {
+            return !(articleInformation.option.cannotRT || articleInformation.option.cannotShare || articleInformation.option.isLockedAccount);
         },
     },
     showQuotes: {
@@ -225,15 +226,15 @@ export const tweetButtonData: Record<string, {
             await waitForElement(`[data-testid="Dropdown"]`);
             document.querySelector<HTMLElement>(`[data-testid="tweetEngagements"]`)?.click();
         },
-        enable: (articleInfomation: ArticleInformation): boolean => {
+        enable: (articleInformation: ArticleInformation): boolean => {
             return true;
         },
     },
 };
 
 // ツイートのボタン
-export const TweetUnderButtonsHTML = (id: string, articleInfomation: ArticleInformation): (() => JSX.Element) => {
-    const enable = tweetButtonData[id].enable(articleInfomation);
+export const TweetUnderButtonsHTML = (id: string, articleInformation: ArticleInformation): (() => JSX.Element) => {
+    const enable = tweetButtonData[id].enable(articleInformation);
     return (): JSX.Element => (
         <div
             class="css-175oi2r TUICButtonUnderTweet TUICOriginalContent"
@@ -249,11 +250,11 @@ export const TweetUnderButtonsHTML = (id: string, articleInfomation: ArticleInfo
                     class={`css-175oi2r r-1777fci r-bt1l66 r-1ny4l3l r-bztko3 r-lrvibr ${enable ? "css-18t94o4" : "r-icoktb"}`}
                     onKeyDown={(e: KeyboardEvent) => {
                         if (enable && e.key === "Enter") {
-                            tweetButtonData[id].clickEvent(articleInfomation);
+                            tweetButtonData[id].clickEvent(articleInformation);
                         }
                     }}
                     onClick={() => {
-                        if (enable) tweetButtonData[id].clickEvent(articleInfomation);
+                        if (enable) tweetButtonData[id].clickEvent(articleInformation);
                     }}
                 >
                     <div
@@ -268,7 +269,7 @@ export const TweetUnderButtonsHTML = (id: string, articleInfomation: ArticleInfo
                                 viewBox="0 0 24 24"
                                 aria-hidden="true"
                                 class={`r-4qtqp9 r-yyyyoo r-1q142lx r-dnmrzs r-bnwqim r-1plcrui r-lrvibr ${
-                                    articleInfomation.option.isBigArticle ? "r-1srniue r-50lct3" : "r-1xvli5t"
+                                    articleInformation.option.isBigArticle ? "r-1srniue r-50lct3" : "r-1xvli5t"
                                 }${tweetButtonData[id].redButton ? " r-9l7dzd" : ""} ${backgroundColorClass("r-1bwzh9t", "r-115tad6", "r-14j79pv")}`}
                             >
                                 {tweetButtonData[id].svg()}

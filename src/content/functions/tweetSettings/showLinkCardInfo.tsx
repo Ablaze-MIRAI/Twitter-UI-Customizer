@@ -4,6 +4,7 @@ import { hideElement } from "@content/utils/element";
 import { fontSizeClass } from "@content/utils/fontSize";
 import { getPref } from "@content/settings";
 import { backgroundColorClass } from "@content/utils/color";
+import type { ArticleInformation } from "./types";
 
 const showLinkCardInfoElement = (link: string, domain: string, title: string, description: string): () => JSX.Element => {
     return () => (

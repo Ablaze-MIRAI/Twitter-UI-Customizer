@@ -10,6 +10,7 @@ import { ProcessedClass } from "@shared/sharedData";
 import { fontSizeClass } from "@content/utils/fontSize";
 import { placeToastMessage } from "@content/utils/toastMessage";
 import { translate } from "@shared/i18n";
+import type { ArticleInformation } from "./types";
 import { modifyTweetsStyle } from "./modifyTweetsStyle";
 
 let buttonUnderTweetRunning = false;

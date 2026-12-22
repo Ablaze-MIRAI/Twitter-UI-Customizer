@@ -6,6 +6,7 @@ import { tweetMoreMenuContent } from "./tweetMoreMenuContent";
 import { ProcessedClass } from "@shared/sharedData";
 import { backgroundColorClass } from "@content/utils/color";
 import { fontSizeClass } from "@content/utils/fontSize";
+import type { ArticleInformation } from "./types";
 
 const eventHandle = (elem: HTMLElement, func: () => void) => {
     elem.addEventListener("keydown", (e: KeyboardEvent) => {

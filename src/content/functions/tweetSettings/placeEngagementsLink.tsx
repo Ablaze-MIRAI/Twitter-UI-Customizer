@@ -6,6 +6,7 @@ import { waitForElement, hasClosest } from "@content/utils/element";
 import { getPref } from "@content/settings";
 import { backgroundColorClass } from "@content/utils/color";
 import { fontSizeClass } from "@content/utils/fontSize";
+import type { ArticleInformation } from "./types";
 
 const _data = {
     engagementsBox: (ids: string[], article: Element, isShort: boolean): () => JSX.Element => {

@@ -1,6 +1,7 @@
 import { getPref } from "@content/settings";
 import { hideElement } from "@content/utils/element";
 import { formatTimeText, getAbsolutelyTime, isRelativeTime } from "@content/utils/datetime";
+import type { ArticleInformation } from "./types";
 
 export function modifyTweetsStyle(articleInfo: ArticleInformation) {
     const articleBase = articleInfo.elements.articleBase;
