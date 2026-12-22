@@ -41,7 +41,9 @@
     "sidebarButtons-jobs": "Jobber",
     "sidebarButtons-spaces": "Opprett området ditt",
     "sidebarButtons-grok": "Grok",
-    "sidebarButtons-chat": "Nettprat",
+    "sidebarButtons-chat": "Chat",
+    "sidebarButtons-calls": "Anrop",
+    "sidebarButtons-articles": "Artikkel",
     "sidebarButton-moreMenuItems-monetization": "Inntektsgenerering",
     "sidebarButton-moreMenuItems-creatorStudio": "Innholdsskaperstudio",
     "sidebarButton-moreMenuItems-professionalTool": "Profesjonelle verktøy",
@@ -155,5 +157,5 @@
     "timeline-pinningTab-foryou": "For deg",
     "timeline-pinningTab-following": "Følger",
     "backgroundTheme-dim": "Dempet",
-    "invisibleItems-editImage": "Bilderedigering"
+    "invisibleItems-editImage": "Rediger bilde"
 }
