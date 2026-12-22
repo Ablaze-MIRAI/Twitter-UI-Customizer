@@ -172,6 +172,7 @@ function rescuePref() {
 */
 
 .TUIC_setting_logo {
+    display: block;
     width: 150px;
     margin-block: 50px;
     margin-inline: auto;
