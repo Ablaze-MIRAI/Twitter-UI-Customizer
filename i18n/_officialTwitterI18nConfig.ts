@@ -50,6 +50,8 @@ export const config = {
         "bb07870e",
         "e6d31b8a",
         "aacfbe55",
+        "f7d4d2e0",
+        "i31dcd22",
     ] satisfies readonly TranslateKey[] as readonly TranslateKey[],
     fixPlural: [
         "c42234da",

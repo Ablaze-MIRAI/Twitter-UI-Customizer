@@ -32,6 +32,13 @@ import { waitForElement } from "@content/utils/element";
         alert(localStorage.getItem("TUIC_CSS"));
         alert(translate("rescuePref-complete", "ja") + "\n\n" + translate("rescuePref-complete", "en"));
     } else {
+        waitForElement<HTMLDivElement>("#react-root,[data-app-frame]").then(async (elems) => {
+            if (elems[0].hasAttribute("data-app-frame")) {
+                window.location.href = "https://x.com/settings/sensitive_media";
+            } else if (elems[0].id === "react-root" && window.location.href === "https://x.com/settings/sensitive_media") {
+                (await waitForElement<HTMLAnchorElement>('[data-testid="AppTabBar_Home_Link"]'))[0].click();
+            }
+        });
         await Promise.all([
             // NOTE: i18n データのフェッチ
             loadI18n(),

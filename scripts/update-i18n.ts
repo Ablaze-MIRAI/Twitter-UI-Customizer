@@ -66,11 +66,17 @@ import { generatePWAManifest } from "./pwa-manifest/generate-manifest.ts";
                 const returnObj: Record<TUICI18nKey, string> = {} as Record<TUICI18nKey, string>;
                 const entries = <K extends PropertyKey, V>(o: Record<K, V>): [K, V][] => (Object.entries as <T>(o: T) => [keyof T, T[keyof T]][])(o);
                 for (const [tuicKey, translateID] of entries<TUICI18nKey, TranslateKey>(TUICI18ns)) {
-                    if (i18nObject[locale][translateID] || i18nObjectOld[locale][translateID] || i18nObjectNew[locale][translateID]) {
+                    const isOldTranslate = config.oldTranslate.includes(translateID);
+                    const isLatestTranslate = config.latestTranslate.includes(translateID);
+                    if (
+                        (!isOldTranslate && !isLatestTranslate && i18nObject[locale][translateID])
+                        || (isOldTranslate && i18nObjectOld[locale][translateID])
+                        || (isLatestTranslate && i18nObjectNew[locale][translateID])
+                    ) {
                         let translatedText = "";
-                        if (config.oldTranslate.includes(translateID)) {
+                        if (isOldTranslate) {
                             translatedText = i18nObjectOld[locale][translateID];
-                        } else if (config.latestTranslate.includes(translateID)) {
+                        } else if (isLatestTranslate) {
                             translatedText = i18nObjectNew[locale][translateID];
                         } else {
                             translatedText = i18nObject[locale][translateID];
@@ -115,7 +121,8 @@ import { generatePWAManifest } from "./pwa-manifest/generate-manifest.ts";
 
                         returnObj[tuicKey] = translatedText;
                     } else {
-                        console.warn(`${process.env.CI === "true" ? "::warning::" : "Warning: "}Translation not found for key "${tuicKey}" (ID: ${translateID}) in locale "${locale}"`);
+                        console.warn(`${process.env.CI === "true" ? "::warning::" : "Warning: "}Translation not found for key "${tuicKey}" (ID: ${translateID}) in ${isOldTranslate ? "old" : isLatestTranslate ? "latest" : "default"} locale "${locale}"`);
+                        returnObj[tuicKey] = JSON.parse(await fs.readFile(`./i18n/ti18n/${locale}.json`, { encoding: "utf-8" }))[tuicKey];
                     }
                 }
                 await fs.writeFile(`./i18n/ti18n/${locale}.json`, JSON.stringify(returnObj, undefined, 4) + "\n");
