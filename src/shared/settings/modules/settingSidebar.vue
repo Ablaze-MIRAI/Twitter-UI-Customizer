@@ -9,7 +9,7 @@
         </div>
 
         <div style="display: flex; align-items: center; justify-content: space-between; margin-top: 30px">
-            <settingSubTitle i18n="sidebarButton-homeIcon-settingTitle" style="margin-bottom: 0px !important" />
+            <settingSubTitle i18n="sidebarButton-homeIcon-settingTitle" style="margin-bottom: 0 !important" />
             <div class="TUIC_settings_settingsSidebar_IconRadioBtnList_container">
                 <IconRadioButtonList id="sidebarSetting.homeIcon" :icons-list="iconsList" />
             </div>

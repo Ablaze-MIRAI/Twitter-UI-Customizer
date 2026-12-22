@@ -64,9 +64,9 @@ async function changeCustomCSS() {
         cursor: pointer;
     }
     ::file-selector-button {
-        cursor: pointer;
         padding: 5px 20px;
         margin-right: 12px;
+        cursor: pointer;
         background-color: color-mix(in srgb, var(--TUIC-container-background), var(--twitter-TUIC-color) 50%);
         border: none;
         border-radius: 5px;
@@ -75,16 +75,16 @@ async function changeCustomCSS() {
 
 .TUIC_setting_icon_uploader_uploaded {
     background-size: cover;
-}
-:root[data-tuic-settings*="|twitterIcon.options.roundIcon|"] .TUIC_setting_icon_uploader_uploaded {
-    border-radius: 9999px !important;
-}
+    :root[data-tuic-settings*="|twitterIcon.options.roundIcon|"] & {
+        border-radius: 9999px !important;
+    }
 
-.TUIC_setting_icon_uploader_uploaded:not([data-testid="interstitialGraphic"] > svg) {
-    display: block;
-    width: 36px;
-    height: 36px;
-    border: 1px solid;
-    border-color: var(--TUIC-detail-border) !important;
+    &:not([data-testid="interstitialGraphic"] > svg) {
+        display: block;
+        width: 36px;
+        height: 36px;
+        border: 1px solid;
+        border-color: var(--TUIC-detail-border) !important;
+    }
 }
 </style>

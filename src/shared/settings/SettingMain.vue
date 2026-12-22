@@ -173,8 +173,8 @@ function rescuePref() {
 
 .TUIC_setting_logo {
     width: 150px;
-    margin-inline: auto;
     margin-block: 50px;
+    margin-inline: auto;
 }
 
 #TUICSettings {
