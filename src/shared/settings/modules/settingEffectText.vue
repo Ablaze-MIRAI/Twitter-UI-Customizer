@@ -1,7 +1,7 @@
 <template>
     <hr class="TUIC_setting_divider TUIC_setting_divider_nomargin" />
     <div>
-        <SectionHeading style="margin-bottom: 15px" titleI18N="XToTwitter-settingTitle" />
+        <SettingHeading :level="3" style="margin-bottom: 15px" i18n="XToTwitter-settingTitle" />
         <CheckBoxList id="XToTwitter" />
         <button @click="XToTwitterRestoreIcon" class="TUIC_setting_text TUIC_setting_button TUIC_setting_button_width TUICEasySettingButtons TUIC_resetOnly_colorSettings" style="margin-bottom: 10px">
             {{ translate("XtoTwitter-twitterIcon") }}
@@ -10,24 +10,23 @@
 
     <hr class="TUIC_setting_divider TUIC_setting_divider_nomargin" />
     <div>
-        <SectionHeading style="margin-bottom: 15px" titleI18N="settingPerformance-settingTitle" />
+        <SettingHeading :level="3" style="margin-bottom: 15px" i18n="settingPerformance-settingTitle" />
         <CheckBoxList id="uncategorizedSettings" />
     </div>
 
     <hr class="TUIC_setting_divider TUIC_setting_divider_nomargin" />
     <div>
-        <SectionHeading style="margin-bottom: 15px" titleI18N="settingDateAndTime-settingTitle" />
+        <SettingHeading :level="3" style="margin-bottom: 15px" i18n="settingDateAndTime-settingTitle" />
         <CheckBoxList id="dateAndTime.options" />
-        <SectionHeadingSecond title-i18-n="dateAndTime.dateAboveTweet" />
+        <SettingHeading :level="4" i18n="dateAndTime.dateAboveTweet" />
         <RadioButtonList id="dateAndTime.dateAboveTweet" />
-        <SectionHeadingSecond title-i18-n="common-hidebelow" />
+        <SettingHeading :level="4" i18n="common-hidebelow" />
         <CheckBoxList id="dateAndTime.hide" />
     </div>
 </template>
 
 <script setup lang="ts">
-import SectionHeading from "../components/SectionHeading.vue";
-import SectionHeadingSecond from "../components/SectionHeadingSecond.vue";
+import SettingHeading from "../components/SettingHeading.vue";
 import CheckBoxList from "@shared/options/components/CheckBoxList.vue";
 import { translate } from "@shared/i18n";
 import { XToTwitterRestoreIcon } from "@shared/options/scripts/changePrefScript";

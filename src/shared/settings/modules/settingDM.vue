@@ -2,7 +2,7 @@
     <div>
         <CheckBoxList id="dmPage" />
 
-        <SectionHeadingSecond title-i18-n="common-hidebelow" />
+        <SettingHeading :level="4" i18n="common-hidebelow" />
         <p class="TUIC_setting_notice_paragraph">
             {{ translate("temp-notice-hideDMSheetOnBottomRight") }}
         </p>
@@ -10,8 +10,8 @@
 </template>
 
 <script setup lang="ts">
+import SettingHeading from "../components/SettingHeading.vue";
 import CheckBoxList from "@shared/options/components/CheckBoxList.vue";
-import SectionHeadingSecond from "../components/SectionHeadingSecond.vue";
 import { translate } from "@shared/i18n";
 </script>
 

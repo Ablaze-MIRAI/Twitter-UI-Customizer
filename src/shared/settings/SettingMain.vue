@@ -6,14 +6,14 @@
         <TUICLOGO_GRAY class="TUIC_setting_logo" />
 
         <div>
-            <GuideText titleI18N="settingUI-easySetting" descI18N="settingUI-easySetting-detail" />
+            <SettingHeading :level="1" i18n="settingUI-easySetting" desc-i18n="settingUI-easySetting-detail" />
             <EasySettings />
             <IconButton i18n="rescuePref-ButtonLabel" :icon="TUICLogo" @click="rescuePref" />
         </div>
         <hr class="TUIC_setting_divider" />
         <div>
-            <GuideText titleI18N="settingUI-everythingSetting" />
-            <SectionTitle titleI18N="settingSection-general" style="margin-top: 25px" />
+            <SettingHeading :level="1" i18n="settingUI-everythingSetting" />
+            <SettingHeading :level="2" i18n="settingSection-general" style="margin-top: 25px" />
             <detailsBox summaryI18N="settingDetailsBox-color" :icon="ICON_BRUSH" :icon-opened="ICON_BRUSH_ENABLED">
                 <settingColors />
             </detailsBox>
@@ -29,7 +29,7 @@
         </div>
         <hr class="TUIC_setting_divider" />
         <div>
-            <SectionTitle titleI18N="settingSection-page" />
+            <SettingHeading :level="2" i18n="settingSection-page" />
             <detailsBox summaryI18N="timeline-setting-timeline" :icon="ICON_HOME" :icon-opened="ICON_HOME_ENABLED">
                 <SettingTimeline />
             </detailsBox>
@@ -48,7 +48,7 @@
         </div>
         <hr class="TUIC_setting_divider" />
         <div>
-            <SectionTitle titleI18N="settingSection-other" />
+            <SettingHeading :level="2" i18n="settingSection-other" />
             <detailsBox summaryI18N="export-import" :icon="ICON_ARROW_RIGHT" :icon-opened="ICON_ARROW_RIGHT_ENABLED" id="importSection">
                 <SettingImportExport />
             </detailsBox>
@@ -57,7 +57,7 @@
         </div>
         <hr class="TUIC_setting_divider" />
         <div>
-            <SectionTitle titleI18N="settingSection-extentionInfo" />
+            <SettingHeading :level="2" i18n="settingSection-extentionInfo" />
             <IconButton i18n="addonInfo-aboutTUIC" :icon="ICON_INFORMATION" @click="openReadme" />
             <IconButton i18n="addonInfo-TUICOfficialTwitter" :icon="ICON_TWITTER" @click="openOfficialTwitter" />
             <IconButton i18n="addonInfo-github" :icon="ICON_GITHUB" @click="openGithub" />
@@ -69,6 +69,7 @@
 </template>
 
 <script setup lang="ts">
+import SettingHeading from "./components/SettingHeading.vue";
 import TUICLOGO_GRAY from "@shared/icons/branding/tuic_logo_gray.svg?component";
 import ICON_BRUSH from "@shared/icons/common/brush.svg?component";
 import ICON_BRUSH_ENABLED from "@shared/icons/common/brush_enabled.svg?component";
@@ -91,9 +92,7 @@ import ICON_ARROW_RIGHT_ENABLED from "@shared/icons/common/arrow_right_enabled.s
 import ICON_INFORMATION from "@shared/icons/common/information.svg?component";
 import ICON_TWITTER from "@shared/icons/common/twitter.svg?component";
 import ICON_GITHUB from "@shared/icons/common/github.svg?component";
-import GuideText from "@shared/settings/components/GuideText.vue";
 import EasySettings from "./modules/EasySettings.vue";
-import SectionTitle from "./components/GroupHeading.vue";
 import detailsBox from "./components/detailsBox.vue";
 import settingColors from "@shared/options/modules/settingColors.vue";
 import settingSidebar from "./modules/settingSidebar.vue";

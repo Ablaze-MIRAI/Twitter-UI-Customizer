@@ -1,7 +1,7 @@
 <template>
     <!--Export-->
     <div>
-        <SectionHeading title-i18-n="export-settingTitle" />
+        <SettingHeading :level="3" i18n="export-settingTitle" />
         <p class="TUIC_setting_intro_paragraph TUIC_setting_intro_paragraph_bold">
             {{ translate("export-intro") }}
         </p>
@@ -31,7 +31,7 @@
     <hr class="TUIC_setting_divider TUIC_setting_divider_nomargin" />
     <!--Import-->
     <div>
-        <SectionHeading style="margin-top: 0" title-i18-n="import-settingTitle" id="importTitle" />
+        <SettingHeading :level="3" style="margin-top: 0" i18n="import-settingTitle" id="importTitle" />
         <p class="TUIC_setting_intro_paragraph TUIC_setting_intro_paragraph_bold">
             {{ translate("import-intro") }}
         </p>
@@ -58,7 +58,7 @@
         <!--EXPLAIN APPEND/REPLACE-->
         <div style="display: flex; flex-direction: column; gap: 35px; margin: 35px 0 20px">
             <div>
-                <SettingSubTitle i18n="import-importAppend" />
+                <SettingHeading :level="4" i18n="import-importAppend" />
                 <FIGURE_IMPORTAPPEND height="87px" />
                 <p class="TUIC_setting_intro_paragraph">
                     {{ translate("import-intro-append") }}
@@ -66,7 +66,7 @@
             </div>
 
             <div>
-                <SettingSubTitle i18n="import-importReplace" />
+                <SettingHeading :level="4" i18n="import-importReplace" />
                 <FIGURE_IMPORTREPLACE height="87px" />
                 <p class="TUIC_setting_intro_paragraph">
                     {{ translate("import-intro-replace") }}
@@ -77,6 +77,7 @@
 </template>
 
 <script setup lang="ts">
+import SettingHeading from "../components/SettingHeading.vue";
 import { translate } from "@shared/i18n";
 import { getPref, setPref, savePref, updatePref, mergePref, mergeDefaultPref, exportPref } from "@content/settings";
 import { waitForElement } from "@content/utils/element";
@@ -86,8 +87,6 @@ import { ButtonComponent } from "@shared/tlui/components/ButtonComponent";
 
 import FIGURE_IMPORTAPPEND from "@shared/icons/figure/import_append.svg?component";
 import FIGURE_IMPORTREPLACE from "@shared/icons/figure/import_replace.svg?component";
-import SectionHeading from "../components/SectionHeading.vue";
-import SettingSubTitle from "@shared/options/components/textParts/settingSubTitle.vue";
 import { ref } from "vue";
 import { setTitleObserver } from "@content/functions/replaceTitleX";
 
