@@ -34,6 +34,21 @@
 各コマンドに `--mode disable-web-ext` オプションを付け加えることで、ブラウザが立ち上がりません。  
 既存のような手動でデバッグしたい時にご利用ください。
 
+既に起動しているFirefoxに一時アドオンとして拡張機能を読み込む場合は、`.env.local` や環境変数で `TUIC_WEBEXT_FIREFOX_DEBUGGER_PORT` を指定します。  
+指定したポートのFirefoxデバッガサーバに接続し、最初のビルドで一時アドオンとして読み込み、以降のビルドではリロードします。  
+この場合、ブラウザは自動で起動されません。
+
+Firefoxは`-start-debugger-server <ポート>`を付けて起動しておく必要があります。  
+また、次の設定を有効にしてください。
+
+- `devtools.chrome.enabled` を `true` にする
+- `devtools.debugger.remote-enabled` を `true` にする
+- `devtools.debugger.prompt-connection` を `false` にする
+
+```dotenv
+TUIC_WEBEXT_FIREFOX_DEBUGGER_PORT=6000
+```
+
 バージョンの違うFirefoxで作られたプロファイルは実行時にエラーが出る場合があります。  
 例えばFirefox Developer Edition (aurora channel)で作られたプロファイルは
 Firefox (Stable)で実行される時、Dev Editionより旧バージョンなため、互換性がないとエラーが出ます。  
