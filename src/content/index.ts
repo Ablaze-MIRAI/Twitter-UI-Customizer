@@ -34,9 +34,12 @@ import { waitForElement } from "@content/utils/element";
     } else {
         waitForElement<HTMLDivElement>("#react-root,[data-app-frame]").then(async (elems) => {
             if (elems[0].hasAttribute("data-app-frame")) {
+                sessionStorage.setItem("TUIC_FALLBACK_REDIRECT_URL", window.location.href);
                 window.location.href = "https://x.com/settings/sensitive_media";
             } else if (elems[0].id === "react-root" && window.location.href === "https://x.com/settings/sensitive_media") {
-                (await waitForElement<HTMLAnchorElement>('[data-testid="AppTabBar_Home_Link"]'))[0].click();
+                history.pushState({}, "", sessionStorage.getItem("TUIC_FALLBACK_REDIRECT_URL"));
+                history.forward();
+                sessionStorage.removeItem("TUIC_FALLBACK_REDIRECT_URL");
             }
         });
         await Promise.all([
