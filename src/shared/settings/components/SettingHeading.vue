@@ -1,5 +1,5 @@
 <template>
-    <div v-if="level === 1" class="TUIC_setting_heading_guide">
+    <div v-if="level === 1" class="guide">
         <h2>
             {{ translate(i18n) }}
         </h2>
@@ -7,13 +7,13 @@
             {{ translate(descI18n) }}
         </p>
     </div>
-    <h2 v-else-if="level === 2" class="TUIC_setting_heading_2">
+    <h2 v-else-if="level === 2">
         {{ translate(i18n) }}
     </h2>
-    <h3 v-else-if="level === 3" class="TUIC_setting_heading_3">
+    <h3 v-else-if="level === 3">
         {{ translate(i18n) }}
     </h3>
-    <h4 v-else class="TUIC_setting_heading_4">
+    <h4 v-else>
         {{ translate(i18n) }}
     </h4>
 </template>
@@ -29,7 +29,7 @@ defineProps<{
 </script>
 
 <style scoped>
-.TUIC_setting_heading_guide {
+.guide {
     display: flex;
     flex-direction: column;
     gap: 2px;
@@ -41,6 +41,7 @@ defineProps<{
         padding: 0;
         margin: 0;
         font-size: 20px;
+        color: inherit;
     }
     p {
         padding: 0;
@@ -49,7 +50,7 @@ defineProps<{
     }
 }
 
-.TUIC_setting_heading_2 {
+h2 {
     padding: 0 35px 10px;
     margin: 0;
     font-size: 20px;
@@ -57,7 +58,7 @@ defineProps<{
     color: rgb(113 118 124);
 }
 
-.TUIC_setting_heading_3 {
+h3 {
     padding: 0;
     margin: 0;
     font-size: 20px;
@@ -65,12 +66,16 @@ defineProps<{
     color: var(--twitter-TUIC-color);
 }
 
-.TUIC_setting_heading_4 {
+h4 {
     margin: 20px 0 10px;
     font-size: 15px;
     font-weight: 700;
     font-feature-settings: "palt";
     color: rgb(113 118 124);
     letter-spacing: 1px;
+
+    &:first-child {
+        margin-top: 0;
+    }
 }
 </style>
