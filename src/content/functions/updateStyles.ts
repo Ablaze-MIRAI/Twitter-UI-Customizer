@@ -17,10 +17,10 @@ export function updateStyles() {
     if (document.documentElement.style.fontSize != fontSize1 || document.querySelector(`h1[role="heading"] > a[href="/home"]`)?.className.includes("r-116um31") !== fontSize2) {
         injectSettingsStyle();
         fontSize1 = document.documentElement.style.fontSize;
-        fontSize2 = document.querySelector(`h1[role="heading"] > a[href="/home"]`)?.className.includes("r-116um31");
+        fontSize2 = document.querySelector(`h1[role="heading"] > a[href="/home"]`)?.className.includes("r-116um31"); // min-h-[47px]
     }
 
-    if (document.querySelector(".TUICSidebarButton .r-mbgqwd") != null) document.querySelector(".TUICSidebarButton .r-mbgqwd")?.classList?.remove("r-mbgqwd");
+    if (document.querySelector(".TUICSidebarButton .r-mbgqwd") != null) document.querySelector(".TUICSidebarButton .r-mbgqwd")?.classList?.remove("r-mbgqwd"); // mr-[24px]
 }
 
 const tuicButtonUrl: Partial<Record<SettingGroupChildIds<"sidebarButtons">, string | string[]>> = {

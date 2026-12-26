@@ -49,7 +49,7 @@ import { waitForElement } from "@content/utils/element";
             updatePref(),
 
             // NOTE: Twitter のレンダリングを待機
-            waitForElement("#react-root"),
+            waitForElement("#react-root,[data-app-frame]"),
         ]);
 
         setPref("", mergeDefaultPref(getPref("")));
