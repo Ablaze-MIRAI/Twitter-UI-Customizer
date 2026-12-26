@@ -91,7 +91,6 @@ export function injectSettingsStyle() {
     const settingsArr = [
         "sidebarSetting.buttonConfig.smallerSidebarContent",
         "twitterIcon.options.roundIcon",
-        "invisibleItems.subscribe-profile",
         "invisibleItems.hideBelowDM",
         "invisibleItems.hideBelowGrok",
         "tweetDisplaySetting.invisible.bottomSpace",
@@ -120,6 +119,7 @@ export function injectSettingsStyle() {
         "profileSetting.invisible.subscribe-profile",
         "profileSetting.invisible.profileHighlights",
         "profileSetting.invisible.profileArticles",
+        "profileSetting.invisible.profileAffiliates",
         "profileSetting.invisible.profileSummary",
         "profileSetting.invisible.profilePagePremium",
         "uncategorizedSettings.dimBackgroundTheme",
