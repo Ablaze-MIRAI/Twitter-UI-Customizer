@@ -1,9 +1,9 @@
 <template>
     <div :TUICUDBox="id">
         <div class="TUIC_setting_UpdownList_listContainer">
-            <h2 style="font-size: 15px" class="text-white font-tw wrap-break-word min-w-[0px] twcss-text-explicit TUIC_setting_text TUICUpDownTitle">
+            <div class="text-white font-tw wrap-break-word min-w-[0px] twcss-text-explicit TUIC_setting_text TUICUpDownTitle">
                 {{ translate("settingUI-upDownList-visible") }}
-            </h2>
+            </div>
             <div id="TUIC_visible" class="TUIC_selectbox TUICSelectBox-left" :style="{ '--contentCount': _contentCount }">
                 <div v-for="i in list" :key="i" :value="i" :id="i" class="TUICUpDownContent" @click="clickEv(i)" :TUICSelectedUpDownContent="i === selectedElem">
                     <span>{{ translate(getSettingI18n(id, i)) }}</span>
@@ -21,9 +21,9 @@
             </template>
         </div>
         <div class="TUIC_setting_UpdownList_listContainer">
-            <h2 style="font-size: 15px" class="text-white font-tw wrap-break-word min-w-[0px] twcss-text-explicit TUIC_setting_text TUICUpDownTitle">
+            <div class="text-white font-tw wrap-break-word min-w-[0px] twcss-text-explicit TUIC_setting_text TUICUpDownTitle">
                 {{ translate("settingUI-upDownList-invisible") }}
-            </h2>
+            </div>
             <div id="TUIC_invisible" class="TUIC_selectbox TUICSelectBox-right" :style="{ '--contentCount': _contentCount }">
                 <div
                     v-for="i in getSettingIDs(id).filter((value: string) => {
@@ -56,7 +56,7 @@ import RESET from "@shared/icons/common/reset.svg?component";
 
 // import { ARROW_LEFT, ARROW_UP, ARROW_DOWN, ARROW_RIGHT, RESET } from "@content/data/icons";
 
-import { translate } from "@content/i18n";
+import { translate } from "@shared/i18n";
 import { getPref, setPref, savePref, getSettingI18n, getSettingIDs, getDefaultPref, SettingFullKeys } from "@content/settings";
 
 import { cleanModifiedElements } from "@content/applyCSS";
@@ -226,8 +226,10 @@ if (UDALL.length > 5) {
 }
 
 .TUICUpDownTitle {
-    margin-top: 0 !important;
-    margin-bottom: 0 !important;
+    margin-top: 0;
+    margin-bottom: 0;
+    font-size: 15px;
+    font-weight: 700;
 }
 
 .TUIC_setting_UpdownListBtnDivider {

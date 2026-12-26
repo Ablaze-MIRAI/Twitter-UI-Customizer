@@ -1,8 +1,8 @@
 <template>
     <div :class="['TUIC_setting_color_colmn', !isDefault ? 'TUIC_ISNOTDEFAULT' : '', `TUICColorBoxRoot`]" ref="colorRoot">
-        <h4 class="text-white wrap-break-word min-w-[0px] twcss-text-explicit TUIC_setting_text">
+        <div class="text-white wrap-break-word min-w-[0px] twcss-text-explicit TUIC_setting_text TUIC_setting_color_label">
             {{ translate(text) }}
-        </h4>
+        </div>
         <div class="TUIC_setting_input_container">
             <template v-if="ColorData.defaultTUICColor.colors[props.id]?.ldColor && store.editingColorType == 'buttonColor'">
                 <label class="text-white font-tw wrap-break-word min-w-[0px] twcss-text-explicit TUIC_setting_text" style="font-size: 10px"> {{ translate("settingColors-pleaseLD") }} </label><br />
@@ -18,7 +18,7 @@
 
 <script setup lang="ts">
 import { computed, ref } from "vue";
-import { translate } from "@content/i18n";
+import { translate } from "@shared/i18n";
 
 import RoundedColorPicker from "@shared/settings/components/RoundedColorPicker.vue";
 import TransparentToggleButton from "@shared/settings/components/TransparentToggleButton.vue";
@@ -132,10 +132,10 @@ function changeColorCheck(colorAttr: typeof props.id, colorType: typeof props.ty
     align-items: center;
     justify-content: space-between;
 
-    > h4 {
-        margin: 0 !important;
+    > .TUIC_setting_color_label {
+        margin: 0;
         font-size: 15px;
-        font-weight: 700 !important;
+        font-weight: 700;
         color: color-mix(in srgb, var(--TUIC-container-background), var(--twitter-TUIC-color) 40%);
     }
 

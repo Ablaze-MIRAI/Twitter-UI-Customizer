@@ -20,7 +20,6 @@ import { setTitleObserver } from "@content/functions/replaceTitleX";
 import { cleanModifiedElements } from "@content/applyCSS";
 import { isSafemode } from "@content/settings/ui/safemode";
 
-// copied from old component; @shared/options/modules/SettingsHeader.vue
 const buttonList = [
     {
         i18n: "easySetting-restoreIcon",
