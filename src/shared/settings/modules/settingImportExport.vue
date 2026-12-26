@@ -138,7 +138,7 @@ const importFunc = async (type: number) => {
             injectSettingsStyle();
 
             setTitleObserver();
-            if (!getPref("otherBoolSetting.XtoTwitter") && document.title.endsWith(" / Twitter")) {
+            if (!getPref("XToTwitter.XToTwitter") && document.title.endsWith(" / Twitter")) {
                 document.title = document.title.replace(" / Twitter", " / X");
             }
             // TODO: 要素がいきなり消えて終わりなので、もっと親切なダイアログを表示する
