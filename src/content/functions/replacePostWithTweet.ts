@@ -40,8 +40,8 @@ export function replacePost() {
         const isTweetingPage = location.pathname.includes("/compose/tweet");
         const isFollowersList = location.pathname.endsWith("/followers");
 
-        const isHoveringMiniSidenavTweetButton = !!document.querySelector('.r-1vtznih[data-testid="SideNav_NewTweet_Button"]');
-        const isHoveringRetweetButton = !!document.querySelector('[role="button"][data-testid="retweet"] > div > div > div.r-15azkrj');
+        const isHoveringMiniSidenavTweetButton = !!document.querySelector('.r-1vtznih[data-testid="SideNav_NewTweet_Button"]'); // bg-[rgba(26,140,216,1.00)]
+        const isHoveringRetweetButton = !!document.querySelector('[role="button"][data-testid="retweet"] > div > div > div.r-15azkrj'); // bg-[rgba(0,186,124,0.10)]
         const isHoveringUnretweetButton = !!document.querySelector('[role="button"][data-testid="unretweet"] > div > div > div.r-15azkrj');
 
         const localizeElemText = async (selector: string, i18nRes: string) => {
