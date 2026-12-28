@@ -366,7 +366,7 @@ export const DEFAULT_SETTINGS = {
     "sidebarSetting.buttonConfig": {
         type: "boolean",
         values: [
-            { id: "smallerSidebarContent", i18n: "sidebarButton-setting-narrowBetweenButtons", default: true },
+            { id: "smallerSidebarContent", i18n: "sidebarButton-setting-narrowBetweenButtons", default: false },
             { id: "sidebarNoneScrollbar", i18n: "sidebarButton-setting-sidebarNoneScrollbar", default: false },
             { id: "autoDelegate", i18n: "sidebarButton-setting-autoDelegate", default: false },
         ],
