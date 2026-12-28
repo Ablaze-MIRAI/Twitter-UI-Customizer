@@ -1,8 +1,8 @@
-/* 未送信ツイートの編集 */
+/* 未送信ツイートの編集 */ /* items-end  min-h-[32px] transition-bgcolor-shadow min-w-[32px] cursor-pointer */
 [aria-labelledby="modal-header"] .r-obd0qt > div > button.r-15ysp7h.r-6416eg.r-4wgw6l.r-1loqt21 {
     background-color: var(--twitter-unsent-tweet-background) !important;
     border-color: var(--twitter-unsent-tweet-border) !important;
-    & > .r-b88u0q {
+    & > .r-b88u0q { /* font-bold */
         color: var(--twitter-unsent-tweet-color) !important;
     }
 }

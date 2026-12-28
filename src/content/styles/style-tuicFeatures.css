@@ -118,17 +118,17 @@
     text-decoration: none;
 }
 
-.TUICTweetTopButton.css-18t94o4:is(:hover, :focus-visible) .TUIC_ButtonHover {
+.TUICTweetTopButton[tabindex="0"]:is(:hover, :focus-visible) .TUIC_ButtonHover {
     background-color: rgb(29 155 240 / 10%);
 }
-.TUICTweetTopButton.css-18t94o4:focus-visible .TUIC_ButtonHover {
+.TUICTweetTopButton[tabindex="0"]:focus-visible .TUIC_ButtonHover {
     box-shadow: rgb(142 204 258) 0 0 0 2px inset;
 }
-.TUICTweetTopButton.css-18t94o4:is(:hover, :focus-visible) svg {
+.TUICTweetTopButton[tabindex="0"]:is(:hover, :focus-visible) svg {
     color: rgb(29 155 240);
 }
 
-.TUICTweetTopButton.css-18t94o4:active .TUIC_ButtonHover {
+.TUICTweetTopButton[tabindex="0"]:active .TUIC_ButtonHover {
     background-color: rgb(29 155 240 / 20%);
 }
 
@@ -147,7 +147,10 @@
 }
 
 #TUICDisplayRightSidebar:is(:hover, :focus-visible) {
+    text-decoration-line: underline;
     text-decoration-thickness: 1px;
+    cursor: pointer;
+    outline-style: none;
 }
 
 :root[data-tuic-settings*="|sidebarSetting.buttonConfig.smallerSidebarContent|"] [role="navigation"] [data-tuic-hide="false"] {
@@ -205,34 +208,34 @@
 }
 
 :root[data-tuic-settings*="|uncategorizedSettings.dimBackgroundTheme|"] {
-    .r-kemksi {
+    .r-kemksi { /* bg-black */
         background-color: rgb(21 32 43 / 100%);
     }
-    .r-5zmot {
+    .r-5zmot { /* bg-[rgba(0,0,0,0.65)] */
         background-color: rgb(21 32 43 / 65%);
     }
-    .r-g2wdr4 {
+    .r-g2wdr4 { /* bg-[rgba(22,24,28,1.00)] */
         background-color: rgb(31 40 51);
     }
-    .r-2sztyj { /* rgb(47, 51, 54) */
+    .r-2sztyj { /* border-t-tw-dark-border rgb(47, 51, 54) */
         border-top-color: #38444d;
     }
-    .r-1igl3o0 {
+    .r-1igl3o0 { /* border-b-tw-dark-border */
         border-bottom-color: #38444d;
     }
-    .r-1kqtdi0 {
+    .r-1kqtdi0 { /* border-tw-dark-border */
         border-color: #38444d;
     }
-    .r-gu4em3 {
+    .r-gu4em3 { /* bg-tw-dark-border */
         background-color: #38444d;
     }
-    .r-1bnu78o {
+    .r-1bnu78o { /* bg-[rgba(51,54,57,1.00)] */
         background-color: #425364; /* var(--color-gray-200) */
     }
-    .r-1roi411 {
+    .r-1roi411 { /* border-[rgba(51,54,57,1.00)] */
         border-color: #425364; /* var(--color-gray-200) */
     }
-    .r-1hdo0pc {
+    .r-1hdo0pc { /* bg-[rgba(231,233,234,0.10)] */
         border-color: rgb(247 249 249 / 10%); /* var(--color-gray-1100),0.1 */
     }
     .r-qo02w8 { /* rgba(255, 255, 255, 0.2) 0px 0px 15px, rgba(255, 255, 255, 0.15) 0px 0px 3px 1px */

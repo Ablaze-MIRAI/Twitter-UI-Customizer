@@ -34,7 +34,7 @@ const visitor: Visitor<CustomAtRules> = {
                 let rules: ReturnedRule[];
                 transform({
                     filename: "uno.css",
-                    code: Buffer.from(unoResult.css),
+                    code: Buffer.from(unoResult.css.replace(/\/\* layer: twitter \*\/[^\t]*$/, "")),
                     visitor: {
                         StyleSheet(stylesheet) {
                             rules = stylesheet.rules;

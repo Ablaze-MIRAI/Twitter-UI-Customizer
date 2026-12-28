@@ -13,7 +13,7 @@ export function fontSizeClass<T extends number | string>(x1: T, x2: T, x3: T, x4
     const fontSize = document.documentElement.style.fontSize;
     switch (fontSize) {
         case "14px":
-            return document.querySelector(`h1[role="heading"] > a[href="/home"]`)?.className.includes("r-116um31") ? x1 : x2;
+            return document.querySelector(`h1[role="heading"] > a[href="/home"]`)?.className.includes("r-116um31") ? x1 : x2; // min-h-[47px]
         case "15px":
             return x3;
         case "17px":

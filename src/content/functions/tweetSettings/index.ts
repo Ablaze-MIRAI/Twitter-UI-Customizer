@@ -4,7 +4,7 @@ import { tweetTopButtons } from "./tweetTopButtons";
 import { placeEngagementsLink } from "./placeEngagementsLink";
 import { showLinkCardInfo } from "./showLinkCardInfo";
 import { renderSolid } from "@content/utils/renderLifecycle";
-import { EmptyButtonHTML, TweetUnderButtonsHTML, tweetButtonData, willClickRT } from "./buttonHTML";
+import { TweetUnderButtonsHTML, tweetButtonData, willClickRT } from "./buttonHTML";
 import { ButtonUnderTweetSelectors, TweetUnderButtonsData } from "./_data";
 import { ProcessedClass } from "@shared/sharedData";
 import { fontSizeClass } from "@content/utils/fontSize";
@@ -119,10 +119,10 @@ export function tweetSettings() {
                             elements: { buttonBarBase: buttonBarBase, articleBase: articleBase, statusButton: statusButton },
                             option: {
                                 isLockedAccount: !!articleBase.querySelector(`[data-testid="icon-lock"]`),
-                                cannotRT: !!underTweetButtons["retweet-button"].querySelector(`.r-icoktb,.r-12c3ph5`),
-                                cannotShare: !!underTweetButtons["retweet-button"].querySelector(`.r-icoktb,.r-12c3ph5`),
-                                isMe: userNameElem == null ? false : articleBase.querySelector(`[data-testid="User-Name"] > .r-1awozwy+div span`).textContent == "@" + userNameElem.getAttribute("data-testid").replace(`UserAvatar-Container-`, ""),
-                                isBigArticle: !!articleBase.querySelector(`.r-1srniue`),
+                                cannotRT: !!underTweetButtons["retweet-button"].querySelector(`.r-icoktb,.r-12c3ph5`), // opacity-[0.5],opacity-[0.4]
+                                cannotShare: !!underTweetButtons["share-button"].querySelector(`.r-icoktb,.r-12c3ph5`),
+                                isMe: userNameElem == null ? false : articleBase.querySelector(`[data-testid="User-Name"] > .r-1awozwy+div span`).textContent == "@" + userNameElem.getAttribute("data-testid").replace(`UserAvatar-Container-`, ""), // items-center
+                                isBigArticle: !!articleBase.querySelector(`.r-1srniue`), // w-[1.5em]
                             },
                         };
 
@@ -184,17 +184,24 @@ export function tweetSettings() {
                                 }
                                 // Twitterのボタンと同化させるためにClassとかごにょごにょしてる
                                 if (processingButton) {
-                                    processingButton.classList.remove("r-1rq6c10", "r-1b7u577", "r-1wron08", "r-ogg1b9", "r-uzdrn4", "r-1l8l4mf");
-                                    processingButton.classList.add(fontSizeClass("r-12zb1j4", "r-1kb76zh", "r-1kb76zh", "r-19einr3", "r-zso239"));
+                                    processingButton.classList.remove(
+                                        // ブックマークに元から付いているClass
+                                        "r-ogg1b9", //  mr-[7px]  x1
+                                        "r-1wron08", // mr-[8px]  x2,x3
+                                        "r-uzdrn4", //  mr-[9px]  x4
+                                        "r-1l8l4mf", // mr-[10px] x5
+                                        // TUICで追加したClass
+                                        "mr-[7px]", "mr-[8px]", "mr-[9px]", "mr-[10px]",
+                                    );
                                     if (
                                         underTweetButtons["reply-button"].querySelector(`[data-testid="app-text-transition-container"]`)
                                         && processingButton.querySelector(`[data-testid="app-text-transition-container"]`) == null
                                     ) {
                                         if (visibleButtons.at(-1) !== i) {
-                                            renderSolid(EmptyButtonHTML, processingButton.querySelector("svg").closest(`:is([role="button"],[role="link"]) > div`));
-                                        } else {
-                                            // 最後のボタンだけ特殊処理
-                                            processingButton.classList.add(fontSizeClass("r-12zb1j4", "r-1kb76zh", "r-1kb76zh", "r-19einr3", "r-zso239"));
+                                            processingButton.classList.add(
+                                                fontSizeClass("mr-[7px]", "mr-[8px]", "mr-[8px]", "mr-[9px]", "mr-[10px]"),
+                                                fontSizeClass("r-ogg1b9", "r-1wron08", "r-1wron08", "r-uzdrn4", "r-1l8l4mf"),
+                                            );
                                         }
                                     }
                                     lastButton = processingButton;
@@ -203,7 +210,6 @@ export function tweetSettings() {
                             }
                             // 最後のボタンだけ特殊処理
                             if (lastButton) {
-                                lastButton.classList.add("r-1rq6c10", "r-1b7u577");
                                 buttonBarBase.style.minHeight = "";
                                 buttonBarBase.style.height = "";
                             } else {
