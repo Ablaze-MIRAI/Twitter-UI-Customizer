@@ -74,17 +74,15 @@ async function changeIconImage() {
 }
 
 .TUIC_setting_icon_uploader_uploaded {
+    display: block;
+    width: 36px !important;
+    height: 36px !important;
+    object-fit: cover;
+    border: 1px solid;
+    border-color: var(--TUIC-detail-border) !important;
+
     :root[data-tuic-settings*="|twitterIcon.options.roundIcon|"] & {
         border-radius: 9999px !important;
-    }
-
-    &:not([data-testid="interstitialGraphic"] > svg) {
-        display: block;
-        width: 36px !important;
-        height: 36px !important;
-        object-fit: cover;
-        border: 1px solid;
-        border-color: var(--TUIC-detail-border) !important;
     }
 }
 </style>
