@@ -30,6 +30,7 @@ const _data: {
         articles: '[href="/compose/articles"]',
     },
     type: {
+        lists: "menuitem",
         bookmarks: "menuitem",
         monetization: "menuitem",
         //separator: "separator",
@@ -37,6 +38,7 @@ const _data: {
         //professionalTool: "menu",
         //settingsAndSupport: "menu",
         communities: "menuitem",
+        communitynotes: "menuitem",
         settings: "menuitem",
         //pro: "menuitem",
         ads: "menuitem",

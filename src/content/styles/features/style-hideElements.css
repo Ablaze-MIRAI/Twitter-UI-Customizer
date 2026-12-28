@@ -1,15 +1,10 @@
-/* プロフィールのサブスクリプションボタン */
-:root[data-tuic-settings*="|invisibleItems.subscribe-profile|"] [data-testid="userActions"] + [style*="border-color"][style*="rgb(201, 54, 204)"] {
-    display: none !important;
-}
-
 /* 画面右下のDMドロワー */
 :root[data-tuic-settings*="|invisibleItems.hideBelowDM|"] :is([data-testid="DMDrawer"], [data-testid="chat-drawer-root"]) {
     display: none !important;
 }
 
 /* ツイート下ボタン横の数字 */
-:root[data-tuic-settings*="|tweetDisplaySetting.option.noNumberBottomTweetButtons|"] [data-tuic-zooming-tweet] [data-testid="app-text-transition-container"] {
+:root[data-tuic-settings*="|tweetDisplaySetting.buttonsInvisible.noNumberBottomTweetButtons|"] [data-tuic-zooming-tweet] [data-testid="app-text-transition-container"] {
     display: none !important;
 }
 
