@@ -1,22 +1,19 @@
 <template>
     <link rel="stylesheet" :href="BootstrapIconsURL" />
-    <div id="TUICSettings" class="twcss-flex justify-between TUICOriginalContent">
-        <div class="twcss-text-explicit text-white font-tw text-[20px] font-extrabold leading-[24px] min-w-[0px] wrap-break-word">
-            <hr v-if="!isSafemode" class="TUIC_setting_divider TUIC_setting_divider_m35" />
-            <div class="TUIC_setting_toplogo_container">
-                <TUICLOGO_GRAY class="TUIC_setting_toplogo" />
-            </div>
-        </div>
+    <div id="TUICSettings" class="TUICOriginalContent">
+        <hr v-if="!isSafemode" class="TUIC_setting_divider TUIC_setting_divider_m35" />
 
-        <div class="TUIC_setting_easysetting_container">
-            <settingsHeader titleI18N="settingUI-easySetting" descI18N="settingUI-easySetting-detail" />
+        <TUICLOGO_GRAY class="TUIC_setting_logo" />
+
+        <div>
+            <SettingHeading :level="1" i18n="settingUI-easySetting" desc-i18n="settingUI-easySetting-detail" />
             <EasySettings />
             <IconButton i18n="rescuePref-ButtonLabel" :icon="TUICLogo" @click="rescuePref" />
         </div>
-        <hr class="TUIC_setting_divider TUIC_setting_divider_nomargin" />
+        <hr class="TUIC_setting_divider" />
         <div>
-            <settingsHeader titleI18N="settingUI-everythingSetting" level="2" />
-            <SectionTitle titleI18N="settingSection-general" style="margin-top: 25px" />
+            <SettingHeading :level="1" i18n="settingUI-everythingSetting" />
+            <SettingHeading :level="2" i18n="settingSection-general" style="margin-top: 25px" />
             <detailsBox summaryI18N="settingDetailsBox-color" :icon="ICON_BRUSH" :icon-opened="ICON_BRUSH_ENABLED">
                 <settingColors />
             </detailsBox>
@@ -32,7 +29,7 @@
         </div>
         <hr class="TUIC_setting_divider" />
         <div>
-            <SectionTitle titleI18N="settingSection-page" />
+            <SettingHeading :level="2" i18n="settingSection-page" />
             <detailsBox summaryI18N="timeline-setting-timeline" :icon="ICON_HOME" :icon-opened="ICON_HOME_ENABLED">
                 <SettingTimeline />
             </detailsBox>
@@ -51,7 +48,7 @@
         </div>
         <hr class="TUIC_setting_divider" />
         <div>
-            <SectionTitle titleI18N="settingSection-other" />
+            <SettingHeading :level="2" i18n="settingSection-other" />
             <detailsBox summaryI18N="export-import" :icon="ICON_ARROW_RIGHT" :icon-opened="ICON_ARROW_RIGHT_ENABLED" id="importSection">
                 <SettingImportExport />
             </detailsBox>
@@ -60,7 +57,7 @@
         </div>
         <hr class="TUIC_setting_divider" />
         <div>
-            <SectionTitle titleI18N="settingSection-extentionInfo" />
+            <SettingHeading :level="2" i18n="settingSection-extentionInfo" />
             <IconButton i18n="addonInfo-aboutTUIC" :icon="ICON_INFORMATION" @click="openReadme" />
             <IconButton i18n="addonInfo-TUICOfficialTwitter" :icon="ICON_TWITTER" @click="openOfficialTwitter" />
             <IconButton i18n="addonInfo-github" :icon="ICON_GITHUB" @click="openGithub" />
@@ -72,6 +69,7 @@
 </template>
 
 <script setup lang="ts">
+import SettingHeading from "./components/SettingHeading.vue";
 import TUICLOGO_GRAY from "@shared/icons/branding/tuic_logo_gray.svg?component";
 import ICON_BRUSH from "@shared/icons/common/brush.svg?component";
 import ICON_BRUSH_ENABLED from "@shared/icons/common/brush_enabled.svg?component";
@@ -94,9 +92,7 @@ import ICON_ARROW_RIGHT_ENABLED from "@shared/icons/common/arrow_right_enabled.s
 import ICON_INFORMATION from "@shared/icons/common/information.svg?component";
 import ICON_TWITTER from "@shared/icons/common/twitter.svg?component";
 import ICON_GITHUB from "@shared/icons/common/github.svg?component";
-import settingsHeader from "@shared/settings/modules/SettingsHeader.vue";
 import EasySettings from "./modules/EasySettings.vue";
-import SectionTitle from "./components/SectionTitle.vue";
 import detailsBox from "./components/detailsBox.vue";
 import settingColors from "@shared/options/modules/settingColors.vue";
 import settingSidebar from "./modules/settingSidebar.vue";
@@ -116,7 +112,7 @@ import BootstrapIcons from "bootstrap-icons/font/bootstrap-icons.css?url";
 import { isSafemode } from "@content/settings/ui/safemode";
 import { Dialog } from "@shared/tlui/components/Dialog";
 import { ButtonComponent } from "@shared/tlui/components/ButtonComponent";
-import { translate } from "@content/i18n";
+import { translate } from "@shared/i18n";
 
 const BootstrapIconsURL = chrome.runtime.getURL(BootstrapIcons);
 
@@ -174,16 +170,13 @@ function rescuePref() {
 }
 */
 
-.TUIC_setting_toplogo {
+.TUIC_setting_logo {
+    display: block;
     width: 150px;
+    margin-block: 50px;
+    margin-inline: auto;
 }
 
-.TUIC_setting_toplogo_container {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 100%;
-}
 #TUICSettings {
     padding: 0;
 
@@ -203,11 +196,8 @@ function rescuePref() {
     }
 }
 
-.TUIC_setting_easysetting_container {
-    margin-bottom: 35px;
-}
-
 .TUIC_setting_bottom_copyright {
+    display: block;
     margin: 35px 0;
     text-decoration-line: none;
     text-decoration-color: rgb(113 118 124) !important;

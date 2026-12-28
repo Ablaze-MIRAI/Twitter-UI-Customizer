@@ -1,4 +1,4 @@
-interface ArticleInfomation {
+export interface ArticleInformation {
     elements: {
         buttonBarBase: HTMLDivElement;
         articleBase: HTMLElement;

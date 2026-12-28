@@ -1,15 +1,15 @@
 <template>
     <div>
-        <settingSubtitle2 style="margin-top: 0" title-i-18-n="timeline-pinningTab" />
+        <SettingHeading :level="4" style="margin-top: 0" i18n="timeline-pinningTab" />
         <RadioButtonList id="timeline.pinningTab" /><br />
 
-        <settingSubtitle2 style="margin-top: 0" title-i18-n="common-hidebelow" />
+        <SettingHeading :level="4" style="margin-top: 0" i18n="common-hidebelow" />
         <CheckBoxList id="timeline" />
     </div>
 </template>
 
 <script setup lang="ts">
-import settingSubtitle2 from "../components/settingSubtitle2.vue";
+import SettingHeading from "../components/SettingHeading.vue";
 import CheckBoxList from "@shared/options/components/CheckBoxList.vue";
 import RadioButtonList from "@shared/options/components/RadioButtonList.vue";
 </script>

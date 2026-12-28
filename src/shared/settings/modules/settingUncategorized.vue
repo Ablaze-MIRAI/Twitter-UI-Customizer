@@ -1,18 +1,18 @@
 <template>
     <div>
-        <settingSubtitle2 title-i18-n="common-hidebelow" />
+        <SettingHeading :level="4" i18n="common-hidebelow" />
         <CheckBoxList id="invisibleItems" />
 
-        <settingSubtitle2 title-i18-n="settingPerformance-settingTitle" />
+        <SettingHeading :level="4" i18n="settingPerformance-settingTitle" />
         <CheckBoxList id="performanceSettings" />
 
-        <settingSubtitle2 title-i18-n="customCSS-settingTitle" />
+        <SettingHeading :level="4" i18n="customCSS-settingTitle" />
         <customCSS />
     </div>
 </template>
 
 <script setup lang="ts">
-import settingSubtitle2 from "../components/settingSubtitle2.vue";
+import SettingHeading from "../components/SettingHeading.vue";
 import CheckBoxList from "@shared/options/components/CheckBoxList.vue";
 import customCSS from "@shared/options/modules/customCSS.vue";
 </script>

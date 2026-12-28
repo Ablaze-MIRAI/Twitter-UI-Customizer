@@ -2,9 +2,7 @@
     <div id="TUICColorSettingsDivBox">
         <template v-for="i in getSettingData(`buttonColor`)" :key="i.id">
             <div class="TUICColorSettingsThree__container">
-                <h2 class="text-white font-tw wrap-break-word min-w-[0px] twcss-text-explicit TUIC_setting_title TUIC_setting_text">
-                    {{ translate(i.i18n) }}
-                </h2>
+                <SettingHeading :level="4" :i18n="i.i18n" style="margin: 0 0 5px" />
                 <div class="TUIC_col_setting_container_2">
                     <ThreeColorSetting :id="i.id" />
                 </div>
@@ -14,7 +12,7 @@
 </template>
 
 <script setup lang="ts">
-import { translate } from "@content/i18n";
+import SettingHeading from "@shared/settings/components/SettingHeading.vue";
 import ThreeColorSetting from "./ThreeColorSetting.vue";
 import { getSettingData } from "@content/settings";
 </script>
