@@ -49,6 +49,9 @@ export function getColorFromPref(name: keyof typeof ColorData.defaultTUICColor.c
  * @return {"dark" | "blue" | "light"} 背景色
  */
 export function backgroundColorCheck(): "dark" | "blue" | "light" {
+    if (document.querySelector("[data-app-frame]")) {
+        return document.documentElement.dataset.theme as "dark" | "light";
+    }
     const bodyStyle = document.body.style.backgroundColor;
     if (bodyStyle == "rgb(0, 0, 0)") {
         return "dark";

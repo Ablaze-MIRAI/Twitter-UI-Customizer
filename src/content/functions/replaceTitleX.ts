@@ -14,6 +14,7 @@ export function setTitleObserver() {
         titleObserver.observe(titleElement, {
             characterData: true,
             childList: true,
+            subtree: true,
         });
     }
 

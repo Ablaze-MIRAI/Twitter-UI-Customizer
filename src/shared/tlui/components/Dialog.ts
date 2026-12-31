@@ -52,7 +52,7 @@ export class Dialog {
     }
 
     #refresh() {
-        if (document.querySelector("#layers .tlui-dialog")) {
+        if (document.querySelector(':is(#layers,[data-slot="xds-dock"]) .tlui-dialog')) {
             document.documentElement.classList.add("tlui-has-dialog");
         } else {
             document.documentElement.classList.remove("tlui-has-dialog");
@@ -127,7 +127,7 @@ export class Dialog {
      * ダイアログを開きます。
      */
     public open(): Dialog {
-        document.querySelector("#layers").appendChild(this.element);
+        document.querySelector('#layers,[data-slot="xds-dock"]').appendChild(this.element);
         this.#refresh();
         return this;
     }

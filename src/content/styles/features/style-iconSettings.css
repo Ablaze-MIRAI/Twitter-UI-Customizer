@@ -4,7 +4,9 @@
 [data-tuic-icon-type="custom"] {
     &:not([role="alertdialog"] [data-testid="confirmationSheetDialog"] *) {
         &:not([role="img"] > * > *) {
-            height: inherit !important;
+            [href="/home"] > [dir="ltr"] > & {
+                height: inherit !important;
+            }
             margin: 8px;
         }
         background-size: cover;

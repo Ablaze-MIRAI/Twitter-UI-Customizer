@@ -17,8 +17,8 @@ const iconObserverFunc = (elem: HTMLElement) => {
                 iconObserverFunc(elem);
             });
         }
-        changeIconProcess(elem, document.querySelector(`header [role="heading"]`));
-        iconObserver.observe(document.querySelector("header h1 a > div"), {
+        changeIconProcess(elem, document.querySelector(`header [role="heading"],[data-app-frame-nav] div:has(> [href="/home"])`));
+        iconObserver.observe(document.querySelector("header h1 a > div,head"), {
             childList: true,
             subtree: true,
             attributes: true,
@@ -27,7 +27,7 @@ const iconObserverFunc = (elem: HTMLElement) => {
 };
 
 function changeIconProcess(elem: HTMLElement, base: HTMLElement) {
-    const favicon = document.querySelector<HTMLLinkElement>(`[rel="shortcut icon"]`);
+    const favicon = [...document.querySelectorAll<HTMLLinkElement>(`head > [rel="shortcut icon"],[rel="icon"]`)].at(-1);
     const changeFavicon = getPref("twitterIcon.options.faviconSet");
     switch (getPref("twitterIcon.icon")) {
         case "invisible":
@@ -87,12 +87,12 @@ function changeIconProcess(elem: HTMLElement, base: HTMLElement) {
 export function changeIcon() {
     const notProcessed = `:not([data-tuic-icon-type])`;
     {
-        const elem = document.querySelector<HTMLElement>(`header h1 a > div > svg${notProcessed}`);
+        const elem = document.querySelector<HTMLElement>(`header h1 a > div > svg${notProcessed},[data-app-frame-nav] [href="/home"] > svg${notProcessed}`);
         if (elem) {
             iconObserverFunc(elem);
         }
     }
-    if (!document.querySelector(`header h1 a > div > svg`)) {
+    if (!document.querySelector(`header h1 a > div > svg,[data-app-frame-nav] [href="/home"] > svg`)) {
         iconObserver = null;
     }
 
@@ -111,7 +111,7 @@ export function changeIcon() {
     }
 
     {
-        const elem = document.querySelector<HTMLElement>(`#layers [data-testid="TopNavBar"] div+svg${notProcessed}`);
+        const elem = document.querySelector<HTMLElement>(`#layers [data-testid="TopNavBar"] div+svg${notProcessed},header [data-icon="icon-logo-x"]${notProcessed}`);
         if (elem) {
             changeIconProcess(elem, elem.parentElement);
         }
