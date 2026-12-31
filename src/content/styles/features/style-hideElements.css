@@ -66,7 +66,7 @@
 }
 
 /* プロフィール周り */
-:root[data-tuic-settings*="|profileSetting.invisible.subscribe-profile|"] [data-testid="userActions"] + [style*="border-color"][style*="rgb(201, 54, 204)"],
+:root[data-tuic-settings*="|profileSetting.invisible.subscribe-profile|"] div:has(> [data-testid="userActions"]) > [style*="border-color"][style*="rgb(201, 54, 204)"],
     :root[data-tuic-settings*="|profileSetting.invisible.profileHighlights|"] div[role="presentation"]:has(> [role="tab"][href$="/highlights"]),
     :root[data-tuic-settings*="|profileSetting.invisible.profileArticles|"] div[role="presentation"]:has(> [role="tab"][href$="/articles"]),
     :root[data-tuic-settings*="|profileSetting.invisible.profileAffiliates|"] div[role="presentation"]:has(> [role="tab"][href$="/affiliates"]),
