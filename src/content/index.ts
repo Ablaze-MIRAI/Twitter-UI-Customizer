@@ -37,9 +37,9 @@ import { waitForElement } from "@content/utils/element";
                 sessionStorage.setItem("TUIC_FALLBACK_REDIRECT_URL", window.location.href);
                 window.location.href = "https://x.com/settings/sensitive_media";
             } else if (elems[0].id === "react-root" && window.location.href === "https://x.com/settings/sensitive_media") {
-                history.pushState({}, "", sessionStorage.getItem("TUIC_FALLBACK_REDIRECT_URL"));
-                history.forward();
+                history.replaceState({}, "", sessionStorage.getItem("TUIC_FALLBACK_REDIRECT_URL"));
                 sessionStorage.removeItem("TUIC_FALLBACK_REDIRECT_URL");
+                window.dispatchEvent(new PopStateEvent("popstate"));
             }
         });
         await Promise.all([
